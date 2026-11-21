@@ -1,0 +1,6 @@
+{
+  "required": 20,
+  "available_reference_pairs": 0,
+  "status": "pending genuine audio with licensed reference transcripts; no fabricated WER",
+  "candidate": "badrex/w2v-bert-2.0-kinyarwanda-asr includes 3 example WAVs; references not yet verified"
+}

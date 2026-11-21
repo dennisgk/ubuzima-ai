@@ -1,0 +1,4 @@
+root ::= "{" ws "\"model\"" ws ":" ws model ws "," ws "\"reason\"" ws ":" ws string ws "}" ws
+model ::= "\"general_vision\"" | "\"RevelaCap/clinical-skin-condition-v1\"" | "\"Radubotchway/dermaid-skin-condition-classifier\"" | "\"diddoe/skin-lesion-classifiers\"" | "\"nsr51324/Oral_Diseases_Image_Classification\"" | "\"MrCzaro/Pressure_sore_classifier_YOLO\""
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* "\""
+ws ::= [ \t\n\r]*

@@ -1,0 +1,7 @@
+[package]
+name = "ubuzima-windows"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+ubuzima-app = {path = "../../crates/ubuzima-app"}
+eframe.workspace = true

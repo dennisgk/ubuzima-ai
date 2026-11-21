@@ -1,0 +1,23 @@
+{
+  "topic": "diabetic foot ulcer",
+  "reviewed": "2026-11-20",
+  "guidance": [
+    "An active diabetic foot ulcer needs prompt specialist assessment: arrange referral within one working day even without obvious infection. Fever/sepsis, impaired limb circulation, concern for deep infection or gangrene need immediate acute care.",
+    "Clinicians choose wound dressings, pressure offloading and infection treatment after assessment. Reduce pressure on the affected area and follow prescribed offloading instructions; keep an existing dressing clean and dry. Do not soak the foot or remove/replace a dressing unless trained and supplied. Do not cut away tissue yourself.",
+    "Do not routinely start local or systemic antibiotics for an uninfected ulcer just to prevent infection or speed healing. Infection needs clinical assessment and appropriate prescribed treatment."
+  ],
+  "sources": [
+    {
+      "title": "NICE NG19: referral and ulcer treatment",
+      "url": "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    },
+    {
+      "title": "IWGDF/IDSA: diabetic foot infection",
+      "url": "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    },
+    {
+      "title": "NHS Leeds: foot-ulcer self-care",
+      "url": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/diabetes/your-feet-and-diabetes/"
+    }
+  ]
+}

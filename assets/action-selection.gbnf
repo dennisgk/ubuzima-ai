@@ -1,0 +1,5 @@
+root ::= "{" ws "\"action\"" ws ":" ws action ws "," ws "\"label\"" ws ":" ws string ws "," ws "\"record_id\"" ws ":" ws (string | "null") ws "}" ws
+call ::= "{" ws "\"name\"" ws ":" ws "\"offer_action\"" ws "," ws "\"arguments\"" ws ":" ws "{" ws "\"action\"" ws ":" ws action ws "," ws "\"label\"" ws ":" ws string ws "," ws "\"record_id\"" ws ":" ws (string | "null") ws "}" ws "}"
+action ::= "\"UrgentNotice\"" | "\"None\"" | "\"OpenForm\"" | "\"OpenImageAnalysis\"" | "\"OpenMessages\"" | "\"OpenRecord\""
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* "\""
+ws ::= [ \t\n\r]*

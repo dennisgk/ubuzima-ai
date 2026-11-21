@@ -1,0 +1,87 @@
+[
+  {
+    "test": "--resident-smoke",
+    "pid": 28204,
+    "exit_code": 0,
+    "seconds": 9.529621699999552,
+    "gpu_before": {
+      "used_mib": 436,
+      "utilization_percent": 20
+    },
+    "peak_total_used_mib": 5675,
+    "peak_utilization_percent": 91,
+    "gpu_after": {
+      "used_mib": 436,
+      "utilization_percent": 2
+    },
+    "measurement": "nvidia-smi whole-GPU allocation/utilization; not a per-model WDDM allocation counter"
+  },
+  {
+    "test": "--stream-smoke",
+    "pid": 33080,
+    "exit_code": 0,
+    "seconds": 7.824023099998158,
+    "gpu_before": {
+      "used_mib": 436,
+      "utilization_percent": 2
+    },
+    "peak_total_used_mib": 6299,
+    "peak_utilization_percent": 59,
+    "gpu_after": {
+      "used_mib": 436,
+      "utilization_percent": 4
+    },
+    "measurement": "nvidia-smi whole-GPU allocation/utilization; not a per-model WDDM allocation counter"
+  },
+  {
+    "test": "--workflow-smoke",
+    "pid": 32256,
+    "exit_code": 0,
+    "seconds": 18.51082309999765,
+    "gpu_before": {
+      "used_mib": 436,
+      "utilization_percent": 4
+    },
+    "peak_total_used_mib": 6327,
+    "peak_utilization_percent": 97,
+    "gpu_after": {
+      "used_mib": 436,
+      "utilization_percent": 4
+    },
+    "measurement": "nvidia-smi whole-GPU allocation/utilization; not a per-model WDDM allocation counter"
+  },
+  {
+    "test": "--qwen7-smoke",
+    "pid": 20732,
+    "exit_code": 0,
+    "seconds": 45.01511159999791,
+    "gpu_before": {
+      "used_mib": 436,
+      "utilization_percent": 4
+    },
+    "peak_total_used_mib": 6811,
+    "peak_utilization_percent": 92,
+    "gpu_after": {
+      "used_mib": 436,
+      "utilization_percent": 11
+    },
+    "measurement": "nvidia-smi whole-GPU allocation/utilization; not a per-model WDDM allocation counter"
+  },
+  {
+    "test": "--smoke",
+    "pid": 26628,
+    "exit_code": 0,
+    "seconds": 2.2416228000001865,
+    "gpu_before": {
+      "used_mib": 436,
+      "utilization_percent": 11
+    },
+    "peak_total_used_mib": 436,
+    "peak_utilization_percent": 12,
+    "gpu_after": {
+      "used_mib": 436,
+      "utilization_percent": 12
+    },
+    "measurement": "nvidia-smi whole-GPU allocation/utilization; not a per-model WDDM allocation counter"
+  }
+]

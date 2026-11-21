@@ -1,0 +1,7 @@
+root ::= "{" ws "\"body_region\"" ws ":" ws nullable ws "," ws "\"image_quality\"" ws ":" ws "{" ws "\"usable\"" ws ":" ws ("true" | "false") ws "," ws "\"issues\"" ws ":" ws strings ws "}" ws "," ws "\"primary_visual_category\"" ws ":" ws category ws "," ws "\"visible_findings\"" ws ":" ws "[" ws (finding (ws "," ws finding)? (ws "," ws finding)?)? ws "]" ws "," ws "\"uncertainties\"" ws ":" ws strings ws "," ws "\"preliminary_advice\"" ws ":" ws string ws "}" ws
+category ::= "\"wound\"" | "\"rash\"" | "\"lesion\"" | "\"swelling\"" | "\"discoloration\"" | "\"oral\"" | "\"other\"" | "\"normal\"" | "\"uncertain\""
+finding ::= "{" ws "\"finding\"" ws ":" ws string ws "," ws "\"location\"" ws ":" ws nullable ws "," ws "\"description\"" ws ":" ws string ws "}"
+nullable ::= string | "null"
+strings ::= "[" ws (string (ws "," ws string)? (ws "," ws string)?)? ws "]"
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* "\""
+ws ::= [ \t\n\r]*

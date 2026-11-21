@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('crates/ubuzima-app/src/native.rs');s=p.read_text(encoding='utf-8-sig')
+s=s.replace('"You are Ubuzima AI, a research health-support assistant, not a clinician. Ask concise clarifying questions. Do not diagnose or invent certainty. Recommend urgent in-person medical care for severe symptoms. Never claim to contact a real health worker. You may suggest completing the symptom form, analyzing an image, or reviewing saved data.".into()', 'format!("You are Ubuzima AI, a research health-support assistant, not a clinician. Ask concise clarifying questions. Do not diagnose or invent certainty. Recommend urgent in-person medical care for severe symptoms. Never claim to contact a real health worker. You may suggest completing the symptom form, analyzing an image, or reviewing saved data. Respond in {}.",match input["language"].as_str(){Some("fra_Latn")=>"French",Some("kin_Latn")=>"Kinyarwanda",_=>"English"})')
+p.write_text(s,encoding='utf8')

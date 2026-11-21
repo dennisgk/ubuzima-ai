@@ -1,0 +1,113 @@
+[
+  {
+    "cycle": 0,
+    "device": "GPU / CUDA + libmtmd",
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "7",
+    "result": {
+      "actions": [],
+      "output_tokens": 1,
+      "text": "7"
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "chat",
+    "timing": {
+      "inference_seconds": 0.1865024
+    },
+    "total_seconds": 4.2083741,
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  },
+  {
+    "artifact_sha256": "37eee48e1dba6bc888a2cab9c6c23256b512a341d5326f5ab9498b7d71b27cda",
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "model": "RevelaCap/clinical-skin-condition-v1",
+    "model_revision": "a614ae0c12e8590f06d4f25b529b6b568a517903",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.03990926593542099,
+      0.7676194310188293,
+      0.2242339700460434,
+      -0.4345545172691345,
+      -0.576708197593689
+    ],
+    "result": {
+      "native_scores": {
+        "Eczema / dermatitis": 0.1840018928050995,
+        "Folliculitis / acne-like": 0.22124502062797546,
+        "Lesion — dermoscopic review recommended": 0.09931816160678864,
+        "Psoriasis / papulosquamous": 0.11448940634727478,
+        "Urticaria / allergic reaction": 0.38094547390937805
+      },
+      "native_top_class": "Urticaria / allergic reaction",
+      "scores": {
+        "eczema_dermatitis": 0.1840018928050995,
+        "folliculitis_acne_like": 0.22124502062797546,
+        "lesion_dermoscopic_review_recommended": 0.09931816160678864,
+        "psoriasis_papulosquamous": 0.11448940634727478,
+        "urticaria_allergic_reaction": 0.38094547390937805
+      },
+      "top_class": "urticaria_allergic_reaction"
+    },
+    "status": "ok",
+    "task": "rash_inflammatory_skin",
+    "timing": {
+      "inference_seconds": 0.0155229
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "device": "CPU / ONNX Runtime",
+    "model": "Piper/fr",
+    "model_revision": "e9c8a39444359388adaa94255becb37a5a2b8e51",
+    "result": {
+      "audio_file": "reports/private/resident-speech.wav",
+      "duration_seconds": 1.5235374149659864,
+      "sample_rate_hz": 22050
+    },
+    "status": "ok",
+    "task": "tts",
+    "timing": {
+      "inference_seconds": 0.280249
+    }
+  },
+  {
+    "cycle": 1,
+    "device": "GPU / CUDA + libmtmd",
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "7",
+    "result": {
+      "actions": [],
+      "output_tokens": 1,
+      "text": "7"
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "chat",
+    "timing": {
+      "inference_seconds": 0.3183542
+    },
+    "total_seconds": 0.3753928,
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  }
+]

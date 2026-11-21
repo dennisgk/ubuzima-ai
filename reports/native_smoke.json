@@ -1,0 +1,479 @@
+[
+  {
+    "artifact_sha256": "37eee48e1dba6bc888a2cab9c6c23256b512a341d5326f5ab9498b7d71b27cda",
+    "cycle": 0,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.2083789,
+    "model": "RevelaCap/clinical-skin-condition-v1",
+    "model_revision": "a614ae0c12e8590f06d4f25b529b6b568a517903",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.03990926593542099,
+      0.7676194310188293,
+      0.2242339700460434,
+      -0.4345545172691345,
+      -0.576708197593689
+    ],
+    "result": {
+      "native_scores": {
+        "Eczema / dermatitis": 0.1840018928050995,
+        "Folliculitis / acne-like": 0.22124502062797546,
+        "Lesion — dermoscopic review recommended": 0.09931816160678864,
+        "Psoriasis / papulosquamous": 0.11448940634727478,
+        "Urticaria / allergic reaction": 0.38094547390937805
+      },
+      "native_top_class": "Urticaria / allergic reaction",
+      "scores": {
+        "eczema_dermatitis": 0.1840018928050995,
+        "folliculitis_acne_like": 0.22124502062797546,
+        "lesion_dermoscopic_review_recommended": 0.09931816160678864,
+        "psoriasis_papulosquamous": 0.11448940634727478,
+        "urticaria_allergic_reaction": 0.38094547390937805
+      },
+      "top_class": "urticaria_allergic_reaction"
+    },
+    "status": "ok",
+    "task": "rash_inflammatory_skin",
+    "timing": {
+      "inference_seconds": 0.0167092
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "c2ec8d3a38b36c9042e09ffc0af30dc820588077ac4f1867a5b9bf65e2a37b2b",
+    "cycle": 0,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.2934816,
+    "model": "nsr51324/Oral_Diseases_Image_Classification",
+    "model_revision": "a39c1db941ca82d9bf6ba4ee9885d01e8e58976f",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      -2.823807716369629,
+      0.4754708409309387,
+      -2.9219183921813965,
+      -2.0915277004241943,
+      0.25697559118270874,
+      1.419886827468872
+    ],
+    "result": {
+      "native_scores": {
+        "Calculus": 0.008161956444382668,
+        "Caries": 0.2211325466632843,
+        "Gingivitis": 0.007399206981062889,
+        "Hypodontia": 0.01697537489235401,
+        "Tooth Discoloration": 0.1777302771806717,
+        "Ulcers": 0.568600594997406
+      },
+      "native_top_class": "Ulcers",
+      "scores": {
+        "calculus": 0.008161956444382668,
+        "caries": 0.2211325466632843,
+        "gingivitis": 0.007399206981062889,
+        "hypodontia": 0.01697537489235401,
+        "tooth_discoloration": 0.1777302771806717,
+        "ulcers": 0.568600594997406
+      },
+      "top_class": "ulcers"
+    },
+    "status": "ok",
+    "task": "oral_mouth",
+    "timing": {
+      "inference_seconds": 0.0354444
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "9573135af38b964319eb0ee991fc5bf73d442f51b71dfd26a9ec8b2e423ecb0b",
+    "cycle": 0,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize128-nearest-div255-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.1292916,
+    "model": "Radubotchway/dermaid-skin-condition-classifier",
+    "model_revision": "051df93a6fb3725f8b5c829221e12e2acd6d7c68",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.0053302994929254055,
+      0.0009786899900063872,
+      0.05044267326593399,
+      0.0033513549715280533,
+      0.0009114068234339356,
+      0.6346540451049805,
+      0.1312546581029892,
+      0.000019916522433049977,
+      0.1730569303035736
+    ],
+    "result": {
+      "native_scores": {
+        "Athlete-Foot": 0.0033513549715280533,
+        "Cellulitis": 0.0053302994929254055,
+        "Chicken Pox": 0.000019916522433049977,
+        "Clear Skin": 0.05044267326593399,
+        "Cutaneous Larva Migrans": 0.1312546581029892,
+        "Impetigo": 0.0009786899900063872,
+        "Nail Fungus": 0.0009114068234339356,
+        "Ringworm": 0.6346540451049805,
+        "Shingles": 0.1730569303035736
+      },
+      "native_top_class": "Ringworm",
+      "scores": {
+        "athletes_foot": 0.0033513549715280533,
+        "cellulitis": 0.0053302994929254055,
+        "chicken_pox": 0.000019916522433049977,
+        "clear_skin": 0.05044267326593399,
+        "cutaneous_larva_migrans": 0.1312546581029892,
+        "impetigo": 0.0009786899900063872,
+        "nail_fungus": 0.0009114068234339356,
+        "ringworm": 0.6346540451049805,
+        "shingles": 0.1730569303035736
+      },
+      "top_class": "ringworm"
+    },
+    "status": "ok",
+    "task": "skin_infection",
+    "timing": {
+      "inference_seconds": 0.0066591
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "37eee48e1dba6bc888a2cab9c6c23256b512a341d5326f5ab9498b7d71b27cda",
+    "cycle": 1,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.0860687,
+    "model": "RevelaCap/clinical-skin-condition-v1",
+    "model_revision": "a614ae0c12e8590f06d4f25b529b6b568a517903",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.03990926593542099,
+      0.7676194310188293,
+      0.2242339700460434,
+      -0.4345545172691345,
+      -0.576708197593689
+    ],
+    "result": {
+      "native_scores": {
+        "Eczema / dermatitis": 0.1840018928050995,
+        "Folliculitis / acne-like": 0.22124502062797546,
+        "Lesion — dermoscopic review recommended": 0.09931816160678864,
+        "Psoriasis / papulosquamous": 0.11448940634727478,
+        "Urticaria / allergic reaction": 0.38094547390937805
+      },
+      "native_top_class": "Urticaria / allergic reaction",
+      "scores": {
+        "eczema_dermatitis": 0.1840018928050995,
+        "folliculitis_acne_like": 0.22124502062797546,
+        "lesion_dermoscopic_review_recommended": 0.09931816160678864,
+        "psoriasis_papulosquamous": 0.11448940634727478,
+        "urticaria_allergic_reaction": 0.38094547390937805
+      },
+      "top_class": "urticaria_allergic_reaction"
+    },
+    "status": "ok",
+    "task": "rash_inflammatory_skin",
+    "timing": {
+      "inference_seconds": 0.0095356
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "c2ec8d3a38b36c9042e09ffc0af30dc820588077ac4f1867a5b9bf65e2a37b2b",
+    "cycle": 1,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.2840596,
+    "model": "nsr51324/Oral_Diseases_Image_Classification",
+    "model_revision": "a39c1db941ca82d9bf6ba4ee9885d01e8e58976f",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      -2.823807716369629,
+      0.4754708409309387,
+      -2.9219183921813965,
+      -2.0915277004241943,
+      0.25697559118270874,
+      1.419886827468872
+    ],
+    "result": {
+      "native_scores": {
+        "Calculus": 0.008161956444382668,
+        "Caries": 0.2211325466632843,
+        "Gingivitis": 0.007399206981062889,
+        "Hypodontia": 0.01697537489235401,
+        "Tooth Discoloration": 0.1777302771806717,
+        "Ulcers": 0.568600594997406
+      },
+      "native_top_class": "Ulcers",
+      "scores": {
+        "calculus": 0.008161956444382668,
+        "caries": 0.2211325466632843,
+        "gingivitis": 0.007399206981062889,
+        "hypodontia": 0.01697537489235401,
+        "tooth_discoloration": 0.1777302771806717,
+        "ulcers": 0.568600594997406
+      },
+      "top_class": "ulcers"
+    },
+    "status": "ok",
+    "task": "oral_mouth",
+    "timing": {
+      "inference_seconds": 0.0349128
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "9573135af38b964319eb0ee991fc5bf73d442f51b71dfd26a9ec8b2e423ecb0b",
+    "cycle": 1,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize128-nearest-div255-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.0953701,
+    "model": "Radubotchway/dermaid-skin-condition-classifier",
+    "model_revision": "051df93a6fb3725f8b5c829221e12e2acd6d7c68",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.0053302994929254055,
+      0.0009786899900063872,
+      0.05044267326593399,
+      0.0033513549715280533,
+      0.0009114068234339356,
+      0.6346540451049805,
+      0.1312546581029892,
+      0.000019916522433049977,
+      0.1730569303035736
+    ],
+    "result": {
+      "native_scores": {
+        "Athlete-Foot": 0.0033513549715280533,
+        "Cellulitis": 0.0053302994929254055,
+        "Chicken Pox": 0.000019916522433049977,
+        "Clear Skin": 0.05044267326593399,
+        "Cutaneous Larva Migrans": 0.1312546581029892,
+        "Impetigo": 0.0009786899900063872,
+        "Nail Fungus": 0.0009114068234339356,
+        "Ringworm": 0.6346540451049805,
+        "Shingles": 0.1730569303035736
+      },
+      "native_top_class": "Ringworm",
+      "scores": {
+        "athletes_foot": 0.0033513549715280533,
+        "cellulitis": 0.0053302994929254055,
+        "chicken_pox": 0.000019916522433049977,
+        "clear_skin": 0.05044267326593399,
+        "cutaneous_larva_migrans": 0.1312546581029892,
+        "impetigo": 0.0009786899900063872,
+        "nail_fungus": 0.0009114068234339356,
+        "ringworm": 0.6346540451049805,
+        "shingles": 0.1730569303035736
+      },
+      "top_class": "ringworm"
+    },
+    "status": "ok",
+    "task": "skin_infection",
+    "timing": {
+      "inference_seconds": 0.0060241
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "37eee48e1dba6bc888a2cab9c6c23256b512a341d5326f5ab9498b7d71b27cda",
+    "cycle": 2,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.0832472,
+    "model": "RevelaCap/clinical-skin-condition-v1",
+    "model_revision": "a614ae0c12e8590f06d4f25b529b6b568a517903",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.03990926593542099,
+      0.7676194310188293,
+      0.2242339700460434,
+      -0.4345545172691345,
+      -0.576708197593689
+    ],
+    "result": {
+      "native_scores": {
+        "Eczema / dermatitis": 0.1840018928050995,
+        "Folliculitis / acne-like": 0.22124502062797546,
+        "Lesion — dermoscopic review recommended": 0.09931816160678864,
+        "Psoriasis / papulosquamous": 0.11448940634727478,
+        "Urticaria / allergic reaction": 0.38094547390937805
+      },
+      "native_top_class": "Urticaria / allergic reaction",
+      "scores": {
+        "eczema_dermatitis": 0.1840018928050995,
+        "folliculitis_acne_like": 0.22124502062797546,
+        "lesion_dermoscopic_review_recommended": 0.09931816160678864,
+        "psoriasis_papulosquamous": 0.11448940634727478,
+        "urticaria_allergic_reaction": 0.38094547390937805
+      },
+      "top_class": "urticaria_allergic_reaction"
+    },
+    "status": "ok",
+    "task": "rash_inflammatory_skin",
+    "timing": {
+      "inference_seconds": 0.0108815
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "c2ec8d3a38b36c9042e09ffc0af30dc820588077ac4f1867a5b9bf65e2a37b2b",
+    "cycle": 2,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.3003952,
+    "model": "nsr51324/Oral_Diseases_Image_Classification",
+    "model_revision": "a39c1db941ca82d9bf6ba4ee9885d01e8e58976f",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      -2.823807716369629,
+      0.4754708409309387,
+      -2.9219183921813965,
+      -2.0915277004241943,
+      0.25697559118270874,
+      1.419886827468872
+    ],
+    "result": {
+      "native_scores": {
+        "Calculus": 0.008161956444382668,
+        "Caries": 0.2211325466632843,
+        "Gingivitis": 0.007399206981062889,
+        "Hypodontia": 0.01697537489235401,
+        "Tooth Discoloration": 0.1777302771806717,
+        "Ulcers": 0.568600594997406
+      },
+      "native_top_class": "Ulcers",
+      "scores": {
+        "calculus": 0.008161956444382668,
+        "caries": 0.2211325466632843,
+        "gingivitis": 0.007399206981062889,
+        "hypodontia": 0.01697537489235401,
+        "tooth_discoloration": 0.1777302771806717,
+        "ulcers": 0.568600594997406
+      },
+      "top_class": "ulcers"
+    },
+    "status": "ok",
+    "task": "oral_mouth",
+    "timing": {
+      "inference_seconds": 0.04269
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  },
+  {
+    "artifact_sha256": "9573135af38b964319eb0ee991fc5bf73d442f51b71dfd26a9ec8b2e423ecb0b",
+    "cycle": 2,
+    "device": "CPU / ONNX Runtime",
+    "input_metadata": {
+      "height": 224,
+      "preprocessing_version": "rgb-resize128-nearest-div255-v1",
+      "width": 224
+    },
+    "load_infer_unload_seconds": 0.0924006,
+    "model": "Radubotchway/dermaid-skin-condition-classifier",
+    "model_revision": "051df93a6fb3725f8b5c829221e12e2acd6d7c68",
+    "postprocessing_version": "native-head-v1",
+    "raw_output": [
+      0.0053302994929254055,
+      0.0009786899900063872,
+      0.05044267326593399,
+      0.0033513549715280533,
+      0.0009114068234339356,
+      0.6346540451049805,
+      0.1312546581029892,
+      0.000019916522433049977,
+      0.1730569303035736
+    ],
+    "result": {
+      "native_scores": {
+        "Athlete-Foot": 0.0033513549715280533,
+        "Cellulitis": 0.0053302994929254055,
+        "Chicken Pox": 0.000019916522433049977,
+        "Clear Skin": 0.05044267326593399,
+        "Cutaneous Larva Migrans": 0.1312546581029892,
+        "Impetigo": 0.0009786899900063872,
+        "Nail Fungus": 0.0009114068234339356,
+        "Ringworm": 0.6346540451049805,
+        "Shingles": 0.1730569303035736
+      },
+      "native_top_class": "Ringworm",
+      "scores": {
+        "athletes_foot": 0.0033513549715280533,
+        "cellulitis": 0.0053302994929254055,
+        "chicken_pox": 0.000019916522433049977,
+        "clear_skin": 0.05044267326593399,
+        "cutaneous_larva_migrans": 0.1312546581029892,
+        "impetigo": 0.0009786899900063872,
+        "nail_fungus": 0.0009114068234339356,
+        "ringworm": 0.6346540451049805,
+        "shingles": 0.1730569303035736
+      },
+      "top_class": "ringworm"
+    },
+    "status": "ok",
+    "task": "skin_infection",
+    "timing": {
+      "inference_seconds": 0.0052773
+    },
+    "warnings": [
+      "Research model. Scores are not clinical certainty.",
+      "Rust image resize parity against PIL requires further validation."
+    ]
+  }
+]

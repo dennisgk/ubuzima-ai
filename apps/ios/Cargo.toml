@@ -1,0 +1,9 @@
+[package]
+name = "ubuzima-ios"
+version = "0.1.0"
+edition = "2024"
+[lib]
+crate-type = ["staticlib"]
+[dependencies]
+ubuzima-app = {path = "../../crates/ubuzima-app"}
+eframe.workspace = true

@@ -1,0 +1,41 @@
+[package]
+name = "ubuzima-app"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+ubuzima-core = { path = "../ubuzima-core" }
+egui.workspace = true
+eframe.workspace = true
+serde_json.workspace = true
+egui-material3 = {git = "https://github.com/nikescar/egui-material3", rev = "b71b0ea056a550fe0a069bb0cd1e44ea11598319", default-features = false}
+egui_extras = { version = "=0.33.3", features = ["svg", "image", "file"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+[features]
+llama = ["dep:llama-cpp-2"]
+[dependencies.llama-cpp-2]
+version = "=0.1.161"
+optional = true
+default-features = false
+features = ["mtmd", "common"]
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+rfd = "=0.15.4"
+ort = { version = "=2.0.0-rc.10", default-features = false, features = ["std", "load-dynamic"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = {version = "=0.58.0", features = ["Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common"]}
+wgpu = {version = "=27.0.1", default-features = false, features = ["dx12"]}
+cpal = "=0.16.0"
+libloading = "=0.8.9"
+unicode-normalization = "=0.1.25"
+[target.'cfg(target_os = "windows")'.dependencies.llama-cpp-2]
+version = "=0.1.161"
+optional = true
+default-features = false
+features = ["cuda"]
+[target.'cfg(target_os = "ios")'.dependencies]
+wgpu = {version = "=27.0.1", default-features = false, features = ["metal"]}
+
+[target.'cfg(not(target_os = "ios"))'.dependencies.tokenizers]
+version = "=0.22.2"
+default-features = false
+features = ["fancy-regex"]

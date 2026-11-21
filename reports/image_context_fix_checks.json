@@ -1,0 +1,14 @@
+[
+  {
+    "check": "--vision-regression",
+    "exit_code": 0,
+    "seconds": 42.61,
+    "peak_gpu_mib": 6049
+  },
+  {
+    "check": "--context-regression",
+    "exit_code": 0,
+    "seconds": 20.03,
+    "peak_gpu_mib": 5983
+  }
+]

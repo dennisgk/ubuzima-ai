@@ -1,0 +1,59 @@
+[
+  {
+    "device": "GPU / CUDA / whisper.cpp in process",
+    "input_metadata": {
+      "decoder_language": "en",
+      "duration_seconds": 3.7900625,
+      "language": "en",
+      "sample_rate_hz": 16000
+    },
+    "model": "openai/whisper-large-v3-turbo",
+    "model_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "result": {
+      "text": "My headache started yesterday. The pain is 5 out of 10."
+    },
+    "status": "ok",
+    "task": "asr",
+    "timing": {
+      "inference_seconds": 3.3343149
+    }
+  },
+  {
+    "device": "GPU / CUDA / whisper.cpp in process",
+    "input_metadata": {
+      "decoder_language": "fr",
+      "duration_seconds": 5.232375,
+      "language": "fr",
+      "sample_rate_hz": 16000
+    },
+    "model": "openai/whisper-large-v3-turbo",
+    "model_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "result": {
+      "text": "J'ai mal ? L'acte depuis hier. La douleur est de 5 sur 10."
+    },
+    "status": "ok",
+    "task": "asr",
+    "timing": {
+      "inference_seconds": 3.4894784
+    }
+  },
+  {
+    "device": "GPU / CUDA / whisper.cpp in process",
+    "input_metadata": {
+      "decoder_language": "sw",
+      "duration_seconds": 1.264,
+      "language": "rw",
+      "sample_rate_hz": 16000
+    },
+    "model": "leophill/whisper-large-v3-turbo-sw-kinyarwanda",
+    "model_revision": "9452ea1f2cc9cd371af3e7e17f8dd4dd408dae1f",
+    "result": {
+      "text": "Nubumva amabara mu mutwe."
+    },
+    "status": "ok",
+    "task": "asr",
+    "timing": {
+      "inference_seconds": 4.3852778
+    }
+  }
+]

@@ -1,0 +1,816 @@
+[
+  {
+    "checkpoint": "rash",
+    "output": {
+      "artifact_sha256": "37eee48e1dba6bc888a2cab9c6c23256b512a341d5326f5ab9498b7d71b27cda",
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+        "width": 224
+      },
+      "model": "RevelaCap/clinical-skin-condition-v1",
+      "model_revision": "a614ae0c12e8590f06d4f25b529b6b568a517903",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.03991307318210602,
+        0.7676231265068054,
+        0.22423672676086426,
+        -0.43455970287323,
+        -0.5767192244529724
+      ],
+      "result": {
+        "native_scores": {
+          "Eczema / dermatitis": 0.18400238454341888,
+          "Folliculitis / acne-like": 0.2212453931570053,
+          "Lesion — dermoscopic review recommended": 0.09931696951389313,
+          "Psoriasis / papulosquamous": 0.11448869854211807,
+          "Urticaria / allergic reaction": 0.38094645738601685
+        },
+        "native_top_class": "Urticaria / allergic reaction",
+        "scores": {
+          "eczema_dermatitis": 0.18400238454341888,
+          "folliculitis_acne_like": 0.2212453931570053,
+          "lesion_dermoscopic_review_recommended": 0.09931696951389313,
+          "psoriasis_papulosquamous": 0.11448869854211807,
+          "urticaria_allergic_reaction": 0.38094645738601685
+        },
+        "top_class": "urticaria_allergic_reaction"
+      },
+      "status": "ok",
+      "task": "rash_inflammatory_skin",
+      "timing": {
+        "inference_seconds": 0.0114092
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "oral",
+    "output": {
+      "artifact_sha256": "c2ec8d3a38b36c9042e09ffc0af30dc820588077ac4f1867a5b9bf65e2a37b2b",
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "rgb-resize-bilinear-imagenet-v1",
+        "width": 224
+      },
+      "model": "nsr51324/Oral_Diseases_Image_Classification",
+      "model_revision": "a39c1db941ca82d9bf6ba4ee9885d01e8e58976f",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        -2.8238086700439453,
+        0.47547057271003723,
+        -2.921919345855713,
+        -2.091526508331299,
+        0.2569732666015625,
+        1.419887900352478
+      ],
+      "result": {
+        "native_scores": {
+          "Calculus": 0.008161945268511772,
+          "Caries": 0.22113245725631714,
+          "Gingivitis": 0.007399199530482292,
+          "Hypodontia": 0.016975389793515205,
+          "Tooth Discoloration": 0.17772983014583588,
+          "Ulcers": 0.568601131439209
+        },
+        "native_top_class": "Ulcers",
+        "scores": {
+          "calculus": 0.008161945268511772,
+          "caries": 0.22113245725631714,
+          "gingivitis": 0.007399199530482292,
+          "hypodontia": 0.016975389793515205,
+          "tooth_discoloration": 0.17772983014583588,
+          "ulcers": 0.568601131439209
+        },
+        "top_class": "ulcers"
+      },
+      "status": "ok",
+      "task": "oral_mouth",
+      "timing": {
+        "inference_seconds": 0.0071974
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "dermaid",
+    "output": {
+      "artifact_sha256": "9573135af38b964319eb0ee991fc5bf73d442f51b71dfd26a9ec8b2e423ecb0b",
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "rgb-resize128-nearest-div255-v1",
+        "width": 224
+      },
+      "model": "Radubotchway/dermaid-skin-condition-classifier",
+      "model_revision": "051df93a6fb3725f8b5c829221e12e2acd6d7c68",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.005330323241651058,
+        0.0009786909213289618,
+        0.05044262483716011,
+        0.0033513472881168127,
+        0.0009114042622968554,
+        0.6346532702445984,
+        0.13125550746917725,
+        0.00001991665703826584,
+        0.17305691540241241
+      ],
+      "result": {
+        "native_scores": {
+          "Athlete-Foot": 0.0033513472881168127,
+          "Cellulitis": 0.005330323241651058,
+          "Chicken Pox": 0.00001991665703826584,
+          "Clear Skin": 0.05044262483716011,
+          "Cutaneous Larva Migrans": 0.13125550746917725,
+          "Impetigo": 0.0009786909213289618,
+          "Nail Fungus": 0.0009114042622968554,
+          "Ringworm": 0.6346532702445984,
+          "Shingles": 0.17305691540241241
+        },
+        "native_top_class": "Ringworm",
+        "scores": {
+          "athletes_foot": 0.0033513472881168127,
+          "cellulitis": 0.005330323241651058,
+          "chicken_pox": 0.00001991665703826584,
+          "clear_skin": 0.05044262483716011,
+          "cutaneous_larva_migrans": 0.13125550746917725,
+          "impetigo": 0.0009786909213289618,
+          "nail_fungus": 0.0009114042622968554,
+          "ringworm": 0.6346532702445984,
+          "shingles": 0.17305691540241241
+        },
+        "top_class": "ringworm"
+      },
+      "status": "ok",
+      "task": "skin_infection",
+      "timing": {
+        "inference_seconds": 0.0066144
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "diddoe-v1",
+    "output": {
+      "artifact_sha256": "c7a137474d69fa830aba39e122740ec1aa9de9256b10d056d67962a772c75c1a",
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "rgb-short256-center224-bilinear-imagenet-v1",
+        "width": 224
+      },
+      "model": "diddoe/skin-lesion-classifiers",
+      "model_revision": "8d26bf52ee0d7f5da8a096093a6be551cf1033e0",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        -11.835766792297363,
+        -2.974759817123413,
+        -10.868199348449707,
+        -7.181305408477783,
+        0.5986261367797852,
+        2.441756248474121,
+        -13.876307487487793,
+        -16.895801544189453,
+        -11.977940559387207,
+        -10.142623901367188,
+        -8.242655754089355,
+        -7.365639686584473,
+        -11.472578048706055,
+        2.122241497039795
+      ],
+      "result": {
+        "native_scores": {
+          "Actinic keratoses": 3.3344389294143184e-7,
+          "Basal cell carcinoma": 0.002351305680349469,
+          "Benign keratosis-like lesions": 8.774694038038433e-7,
+          "Chickenpox": 0.00003502914114505984,
+          "Cowpox": 0.08379363268613815,
+          "Dermatofibroma": 0.5292638540267944,
+          "HFMD": 4.333384495680548e-8,
+          "Healthy": 2.1158126362053054e-9,
+          "Measles": 2.8925273909408133e-7,
+          "Melanocytic nevi": 1.8127811927115545e-6,
+          "Melanoma": 0.000012119677194277756,
+          "Monkeypox": 0.00002913226853706874,
+          "Squamous cell carcinoma": 4.794613914782531e-7,
+          "Vascular lesions": 0.38451099395751953
+        },
+        "native_top_class": "Dermatofibroma",
+        "scores": [
+          {
+            "class_index": 0,
+            "label": "Actinic keratoses",
+            "probability": 3.3344389294143184e-7
+          },
+          {
+            "class_index": 1,
+            "label": "Basal cell carcinoma",
+            "probability": 0.002351305680349469
+          },
+          {
+            "class_index": 2,
+            "label": "Benign keratosis-like lesions",
+            "probability": 8.774694038038433e-7
+          },
+          {
+            "class_index": 3,
+            "label": "Chickenpox",
+            "probability": 0.00003502914114505984
+          },
+          {
+            "class_index": 4,
+            "label": "Cowpox",
+            "probability": 0.08379363268613815
+          },
+          {
+            "class_index": 5,
+            "label": "Dermatofibroma",
+            "probability": 0.5292638540267944
+          },
+          {
+            "class_index": 6,
+            "label": "HFMD",
+            "probability": 4.333384495680548e-8
+          },
+          {
+            "class_index": 7,
+            "label": "Healthy",
+            "probability": 2.1158126362053054e-9
+          },
+          {
+            "class_index": 8,
+            "label": "Measles",
+            "probability": 2.8925273909408133e-7
+          },
+          {
+            "class_index": 9,
+            "label": "Melanocytic nevi",
+            "probability": 1.8127811927115545e-6
+          },
+          {
+            "class_index": 10,
+            "label": "Melanoma",
+            "probability": 0.000012119677194277756
+          },
+          {
+            "class_index": 11,
+            "label": "Monkeypox",
+            "probability": 0.00002913226853706874
+          },
+          {
+            "class_index": 12,
+            "label": "Squamous cell carcinoma",
+            "probability": 4.794613914782531e-7
+          },
+          {
+            "class_index": 13,
+            "label": "Vascular lesions",
+            "probability": 0.38451099395751953
+          }
+        ],
+        "selected_checkpoint": "custom_cnn_v1/v1_custom_cnn_skin_lesion_100_epochs.pth",
+        "top_class": "Dermatofibroma"
+      },
+      "status": "ok",
+      "task": "skin_lesion",
+      "timing": {
+        "inference_seconds": 0.0105789
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "diddoe-v2",
+    "output": {
+      "artifact_sha256": "fff0ab2bc7215ac48b105c1755f2dd5c0409956beeb075d74e4188f2cfe1dca6",
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "rgb-short256-center224-bilinear-imagenet-v1",
+        "width": 224
+      },
+      "model": "diddoe/skin-lesion-classifiers",
+      "model_revision": "8d26bf52ee0d7f5da8a096093a6be551cf1033e0",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        -15.616758346557617,
+        -8.016762733459473,
+        -6.313275337219238,
+        0.5287206172943115,
+        -3.140406608581543,
+        -9.830766677856445,
+        -4.656264305114746,
+        -13.041358947753906,
+        -16.837125778198242,
+        -6.549569606781006,
+        -12.327874183654785,
+        -1.5341724157333374,
+        -12.651446342468262,
+        0.6081803441047668
+      ],
+      "result": {
+        "native_scores": {
+          "Actinic keratoses": 4.337827519407256e-8,
+          "Basal cell carcinoma": 0.000086677995568607,
+          "Benign keratosis-like lesions": 0.0004761281015817076,
+          "Chickenpox": 0.44582557678222656,
+          "Cowpox": 0.011367980390787125,
+          "Dermatofibroma": 0.000014128529073786922,
+          "HFMD": 0.002496632281690836,
+          "Healthy": 5.698420295630058e-7,
+          "Measles": 1.2801870674650218e-8,
+          "Melanocytic nevi": 0.00037592611624859273,
+          "Melanoma": 1.163099682344182e-6,
+          "Monkeypox": 0.05665808543562889,
+          "Squamous cell carcinoma": 8.415721026722167e-7,
+          "Vascular lesions": 0.4826962351799011
+        },
+        "native_top_class": "Vascular lesions",
+        "scores": [
+          {
+            "class_index": 0,
+            "label": "Actinic keratoses",
+            "probability": 4.337827519407256e-8
+          },
+          {
+            "class_index": 1,
+            "label": "Basal cell carcinoma",
+            "probability": 0.000086677995568607
+          },
+          {
+            "class_index": 2,
+            "label": "Benign keratosis-like lesions",
+            "probability": 0.0004761281015817076
+          },
+          {
+            "class_index": 3,
+            "label": "Chickenpox",
+            "probability": 0.44582557678222656
+          },
+          {
+            "class_index": 4,
+            "label": "Cowpox",
+            "probability": 0.011367980390787125
+          },
+          {
+            "class_index": 5,
+            "label": "Dermatofibroma",
+            "probability": 0.000014128529073786922
+          },
+          {
+            "class_index": 6,
+            "label": "HFMD",
+            "probability": 0.002496632281690836
+          },
+          {
+            "class_index": 7,
+            "label": "Healthy",
+            "probability": 5.698420295630058e-7
+          },
+          {
+            "class_index": 8,
+            "label": "Measles",
+            "probability": 1.2801870674650218e-8
+          },
+          {
+            "class_index": 9,
+            "label": "Melanocytic nevi",
+            "probability": 0.00037592611624859273
+          },
+          {
+            "class_index": 10,
+            "label": "Melanoma",
+            "probability": 1.163099682344182e-6
+          },
+          {
+            "class_index": 11,
+            "label": "Monkeypox",
+            "probability": 0.05665808543562889
+          },
+          {
+            "class_index": 12,
+            "label": "Squamous cell carcinoma",
+            "probability": 8.415721026722167e-7
+          },
+          {
+            "class_index": 13,
+            "label": "Vascular lesions",
+            "probability": 0.4826962351799011
+          }
+        ],
+        "selected_checkpoint": "custom_cnn_v2/v2_custom_cnn_skin_lesion_100_epochs.pth",
+        "top_class": "Vascular lesions"
+      },
+      "status": "ok",
+      "task": "skin_lesion",
+      "timing": {
+        "inference_seconds": 0.0164764
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "Binary_YOLOv8x",
+    "output": {
+      "artifact_sha256": null,
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "yolo-center-crop-bilinear-224-v1",
+        "width": 224
+      },
+      "model": "MrCzaro/Pressure_sore_classifier_YOLO",
+      "model_revision": "41a34818dff976c17dea42efe95ca604aaaa182d",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.9668043255805969,
+        0.03319571912288666
+      ],
+      "result": {
+        "native_scores": {
+          "not pressure sore": 0.9668043255805969,
+          "pressure sore": 0.03319571912288666
+        },
+        "native_top_class": "not pressure sore",
+        "scores": {
+          "not pressure sore": 0.9668043255805969,
+          "pressure sore": 0.03319571912288666
+        },
+        "top_class": "not pressure sore"
+      },
+      "status": "ok",
+      "task": "pressure_injury_submodel",
+      "timing": {
+        "inference_seconds": 0.0133219
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "Binary_YOLOv11s",
+    "output": {
+      "artifact_sha256": null,
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "yolo-center-crop-bilinear-224-v1",
+        "width": 224
+      },
+      "model": "MrCzaro/Pressure_sore_classifier_YOLO",
+      "model_revision": "41a34818dff976c17dea42efe95ca604aaaa182d",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.9996579885482788,
+        0.00034197961213067174
+      ],
+      "result": {
+        "native_scores": {
+          "not pressure sore": 0.9996579885482788,
+          "pressure sore": 0.00034197961213067174
+        },
+        "native_top_class": "not pressure sore",
+        "scores": {
+          "not pressure sore": 0.9996579885482788,
+          "pressure sore": 0.00034197961213067174
+        },
+        "top_class": "not pressure sore"
+      },
+      "status": "ok",
+      "task": "pressure_injury_submodel",
+      "timing": {
+        "inference_seconds": 0.0080857
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "Binary_YOLOv26x",
+    "output": {
+      "artifact_sha256": null,
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "yolo-center-crop-bilinear-224-v1",
+        "width": 224
+      },
+      "model": "MrCzaro/Pressure_sore_classifier_YOLO",
+      "model_revision": "41a34818dff976c17dea42efe95ca604aaaa182d",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.9862313866615295,
+        0.013768569566309452
+      ],
+      "result": {
+        "native_scores": {
+          "not pressure sore": 0.9862313866615295,
+          "pressure sore": 0.013768569566309452
+        },
+        "native_top_class": "not pressure sore",
+        "scores": {
+          "not pressure sore": 0.9862313866615295,
+          "pressure sore": 0.013768569566309452
+        },
+        "top_class": "not pressure sore"
+      },
+      "status": "ok",
+      "task": "pressure_injury_submodel",
+      "timing": {
+        "inference_seconds": 0.0103672
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "Multiclass_YOLOv8n",
+    "output": {
+      "artifact_sha256": null,
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "yolo-center-crop-bilinear-224-v1",
+        "width": 224
+      },
+      "model": "MrCzaro/Pressure_sore_classifier_YOLO",
+      "model_revision": "41a34818dff976c17dea42efe95ca604aaaa182d",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.7780440449714661,
+        0.1443982571363449,
+        0.045625895261764526,
+        0.0319317951798439
+      ],
+      "result": {
+        "native_scores": {
+          "stage I": 0.7780440449714661,
+          "stage II": 0.1443982571363449,
+          "stage III": 0.045625895261764526,
+          "stage IV": 0.0319317951798439
+        },
+        "native_top_class": "stage I",
+        "scores": {
+          "stage I": 0.7780440449714661,
+          "stage II": 0.1443982571363449,
+          "stage III": 0.045625895261764526,
+          "stage IV": 0.0319317951798439
+        },
+        "top_class": "stage I"
+      },
+      "status": "ok",
+      "task": "pressure_injury_submodel",
+      "timing": {
+        "inference_seconds": 0.0049843
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "Multiclass_YOLOv8x",
+    "output": {
+      "artifact_sha256": null,
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "yolo-center-crop-bilinear-224-v1",
+        "width": 224
+      },
+      "model": "MrCzaro/Pressure_sore_classifier_YOLO",
+      "model_revision": "41a34818dff976c17dea42efe95ca604aaaa182d",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.19809216260910034,
+        0.035850368440151215,
+        0.7658870816230774,
+        0.00017041682440321892
+      ],
+      "result": {
+        "native_scores": {
+          "stage I": 0.19809216260910034,
+          "stage II": 0.035850368440151215,
+          "stage III": 0.7658870816230774,
+          "stage IV": 0.00017041682440321892
+        },
+        "native_top_class": "stage III",
+        "scores": {
+          "stage I": 0.19809216260910034,
+          "stage II": 0.035850368440151215,
+          "stage III": 0.7658870816230774,
+          "stage IV": 0.00017041682440321892
+        },
+        "top_class": "stage III"
+      },
+      "status": "ok",
+      "task": "pressure_injury_submodel",
+      "timing": {
+        "inference_seconds": 0.0112934
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "checkpoint": "Multiclass_YOLOv26m",
+    "output": {
+      "artifact_sha256": null,
+      "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+      "input_metadata": {
+        "height": 224,
+        "preprocessing_version": "yolo-center-crop-bilinear-224-v1",
+        "width": 224
+      },
+      "model": "MrCzaro/Pressure_sore_classifier_YOLO",
+      "model_revision": "41a34818dff976c17dea42efe95ca604aaaa182d",
+      "postprocessing_version": "native-head-v1",
+      "raw_output": [
+        0.9811220169067383,
+        0.018862925469875336,
+        0.000015110383174032904,
+        1.666678706158109e-8
+      ],
+      "result": {
+        "native_scores": {
+          "stage I": 0.9811220169067383,
+          "stage II": 0.018862925469875336,
+          "stage III": 0.000015110383174032904,
+          "stage IV": 1.666678706158109e-8
+        },
+        "native_top_class": "stage I",
+        "scores": {
+          "stage I": 0.9811220169067383,
+          "stage II": 0.018862925469875336,
+          "stage III": 0.000015110383174032904,
+          "stage IV": 1.666678706158109e-8
+        },
+        "top_class": "stage I"
+      },
+      "status": "ok",
+      "task": "pressure_injury_submodel",
+      "timing": {
+        "inference_seconds": 0.0076999
+      },
+      "warnings": [
+        "Research model. Scores are not clinical certainty.",
+        "Rust image resize parity against PIL requires further validation."
+      ]
+    }
+  },
+  {
+    "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+    "input_metadata": {
+      "input_characters": 14,
+      "input_tokens": 7,
+      "source_code": "eng_Latn",
+      "target_code": "fra_Latn"
+    },
+    "model": "facebook/nllb-200-distilled-600M",
+    "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "result": {
+      "back_translation": null,
+      "output_tokens": 8,
+      "translated_text": "Je me sens mal à la tête."
+    },
+    "status": "ok",
+    "task": "translation",
+    "timing": {
+      "inference_seconds": 4.2197143
+    },
+    "warnings": [
+      "Automatic translation. Human clinical semantic review pending.",
+      "Full-forward greedy decoder; no KV cache. 64 output-token limit."
+    ]
+  },
+  {
+    "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+    "model": "Piper/en",
+    "model_revision": "e9c8a39444359388adaa94255becb37a5a2b8e51",
+    "result": {
+      "audio_file": "reports/private/gpu-check/en.wav",
+      "duration_seconds": 3.7901133786848074,
+      "sample_rate_hz": 22050
+    },
+    "status": "ok",
+    "task": "tts",
+    "timing": {
+      "inference_seconds": 3.4562896
+    }
+  },
+  {
+    "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+    "model": "Piper/fr",
+    "model_revision": "e9c8a39444359388adaa94255becb37a5a2b8e51",
+    "result": {
+      "audio_file": "reports/private/gpu-check/fr.wav",
+      "duration_seconds": 5.232380952380953,
+      "sample_rate_hz": 22050
+    },
+    "status": "ok",
+    "task": "tts",
+    "timing": {
+      "inference_seconds": 3.1325121
+    }
+  },
+  {
+    "device": "GPU / DirectML / NVIDIA GeForce RTX 4070 Laptop GPU",
+    "input_metadata": {
+      "characters": 24,
+      "seed": 1234,
+      "token_ids": [
+        0,
+        5,
+        0,
+        18,
+        0,
+        3,
+        0,
+        8,
+        0,
+        23,
+        0,
+        1,
+        0,
+        43,
+        0,
+        8,
+        0,
+        6,
+        0,
+        1,
+        0,
+        6,
+        0,
+        1,
+        0,
+        7,
+        0,
+        1,
+        0,
+        43,
+        0,
+        8,
+        0,
+        3,
+        0,
+        43,
+        0,
+        8,
+        0,
+        3,
+        0,
+        14,
+        0,
+        12,
+        0,
+        4,
+        0
+      ]
+    },
+    "model": "facebook/mms-tts-kin",
+    "model_revision": "71d00a03419b9bfd203a6bfa4d6bc565cbe3c4e0",
+    "result": {
+      "audio_file": "reports/private/gpu-check/rw.wav",
+      "duration_seconds": 1.264,
+      "sample_rate_hz": 16000
+    },
+    "status": "ok",
+    "task": "tts",
+    "timing": {
+      "inference_seconds": 1.8829601999999999,
+      "real_time_factor": 1.4896837025316454
+    },
+    "warnings": [
+      "Listening review and source stochastic waveform parity pending.",
+      "This export supports fixed seed 1234 only."
+    ]
+  }
+]

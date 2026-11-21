@@ -1,0 +1,559 @@
+Ubuzima AI
+Student Model Integration Milestones
+Core speech/language models and medical-image model servers
+Student
+Milestone 1 Core Assignment
+Keller
+Kinyarwanda ASR
+Ayush
+Multilingual Translation
+Shauryeh
+Kinyarwanda Text-to-Speech
+Each category is implemented as its own Gradio server. Where a category contains multiple models, the server must provide a model dropdown while preserving a consistent input/output contract.
+1. Program-Wide Implementation Standards
+The goal of these milestones is not model development from scratch. The goal is reproducible local inference, a clean Gradio interface, standardized outputs, and enough benchmarking information to compare models before later integration into the full Ubuzima AI pipeline.
+1.1 Required server behavior
+Every model/category runs locally on the project server; do not rely on a hosted Hugging Face inference endpoint.
+Each core subsystem is one Gradio server. Each image category is one Gradio server.
+If one category contains multiple models, use one dropdown to select the active model. Inputs and returned JSON must remain as consistent as possible.
+Every server must show a human-readable result and a machine-readable JSON result.
+Every request must report model ID and inference time.
+Every server must catch invalid input and return an explicit error rather than crashing.
+All servers must include a short README with environment setup, launch command, port, model repository, and known limitations.
+1.2 Common JSON envelope
+{  "task": "<server_task_name>",  "model": "<huggingface_model_id>",  "status": "ok",  "input_metadata": {},  "result": {},  "timing": {    "inference_seconds": 0.0  },  "device": "cuda:0",  "warnings": []}
+Important: classifier probabilities must be returned as numeric values between 0 and 1. If a model only returns logits, the application must apply the appropriate sigmoid conversion.
+2. Milestone 1 - Core Speech and Language Models
+Milestone 1 is the primary milestone. Each student owns one core subsystem from model loading through a working Gradio server and a small reproducible evaluation set.
+Student
+Subsystem
+Models
+Primary output
+Keller
+ASR
+Badrex W2V-BERT; Leophill Whisper; Meta MMS
+Kinyarwanda transcript + comparison metrics
+Ayush
+Translation
+NLLB-200 distilled 600M
+RW/EN/FR translated text
+Shauryeh
+TTS
+MMS-TTS-KIN
+Kinyarwanda waveform + WAV file
+3. Keller - Milestone 1: Kinyarwanda ASR Server
+Build one Gradio ASR server that supports three Kinyarwanda speech-recognition backends and allows the same recording to be processed by any one model.
+Models
+badrex/w2v-bert-2.0-kinyarwanda-asr; leophill/whisper-large-v3-turbo-sw-kinyarwanda; facebook/mms-1b-all
+Required audio
+Single-channel speech; normalize to mono float32. CTC/MMS paths must use 16 kHz audio.
+Primary result
+Kinyarwanda transcript with per-model latency.
+3.1 Model-specific implementation
+A. Badrex W2V-BERT 2.0 Kinyarwanda ASR
+Hugging Face
+badrex/w2v-bert-2.0-kinyarwanda-asr
+Native model input
+Audio waveform. Convert uploaded/recorded audio to mono 16 kHz float32 before processor/tokenizer inference.
+Native model output
+Frame-level vocabulary logits. Greedy CTC decoding converts argmax token IDs to the final transcript.
+Required Gradio Inputs
+Audio upload
+Microphone recording
+Optional reference transcript 
+Required Gradio Outputs
+Transcript
+Audio duration
+Inference time
+Real-time factor
+Optional WER breakdown
+Required JSON Output
+{  "task": "asr",  "model": "badrex/w2v-bert-2.0-kinyarwanda-asr",  "input_metadata": {    "sample_rate_hz": 16000,    "duration_seconds": 0.0  },  "result": {    "transcript": "string"  },  "evaluation": {    "reference_transcript": "string or null",    "wer": "number or null",    "substitutions": "integer or null",    "deletions": "integer or null",    "insertions": "integer or null"  },  "timing": {    "inference_seconds": 0.0,    "real_time_factor": 0.0  }}
+WER and Reference Testing
+This is basically testing meant to ensure that the model is actually converting speech into the expected words.
+WER is word error rate.
+You must use actual Kinyarwanda audio and a supplied transcript to calculate this.
+Make sure to keep track of where you download Kinyarwanda audio and transcripts from for validating WER.
+Acceptance Criteria
+A saved test recording produces a transcript without network inference.
+Audio resampling is performed automatically when source audio is not 16 kHz.
+Reference-text mode returns WER plus S/D/I counts.
+B. Leophill Whisper Large-v3 Turbo Kinyarwanda
+Hugging Face
+leophill/whisper-large-v3-turbo-sw-kinyarwanda
+Native model input
+Audio waveform processed through the Whisper processor into log-Mel features. Use the repository's intended language/task configuration.
+Native model output
+Generated token sequence decoded into a transcript; optional timestamp information may be exposed if the selected inference path supports it.
+Required Gradio Inputs
+Audio upload
+Microphone recording
+Optional reference transcript
+Required Gradio Outputs
+Transcript
+Inference time
+Real-time factor
+Optional segment/timestamp list
+Optional WER breakdown
+Required JSON Contract
+{  "task": "asr",  "model": "leophill/whisper-large-v3-turbo-sw-kinyarwanda",  "result": {    "transcript": "string",    "segments": [      {        "start_seconds": 0.0,        "end_seconds": 0.0,        "text": "string"      }    ]  },  "evaluation": {    "wer": "number or null"  },  "timing": {    "inference_seconds": 0.0,    "real_time_factor": 0.0  }}
+Acceptance Criteria
+Transcript is generated using the fine-tuned checkpoint, not base Whisper.
+If timestamps are not reliable in the chosen path, return an empty segments array rather than inventing timestamps.
+C. Meta MMS-1B-all - Kinyarwanda Adapter
+Hugging Face
+facebook/mms-1b-all
+Native model input
+Mono 16 kHz audio waveform. Explicitly load/switch to the Kinyarwanda adapter using language code kin.
+Native model output
+Frame-level CTC logits decoded to Kinyarwanda text.
+Required Gradio Inputs
+Audio upload
+Microphone recording
+Optional reference transcript
+Required Gradio Outputs
+Transcript
+Loaded adapter name
+Inference time
+Real-time factor
+Optional WER breakdown
+Required JSON Contract
+{  "task": "asr",  "model": "facebook/mms-1b-all",  "result": {    "language_adapter": "kin",    "transcript": "string"  },  "evaluation": {    "wer": "number or null"  },  "timing": {    "inference_seconds": 0.0,    "real_time_factor": 0.0  }}
+Acceptance Criteria
+Server logs and JSON must confirm that the kin adapter was loaded.
+The same normalized audio must be usable across all three ASR backends.
+3.2 Combined ASR Gradio behavior
+Model dropdown: Badrex / Leophill Whisper / Meta MMS / Run all three.
+When Run all three is selected, return a results array containing one complete result object per model.
+Add an optional reference transcript box. If populated, compute WER independently for every selected model.
+Include a CSV export button for benchmark runs with columns: file_name, model, transcript, WER, substitutions, deletions, insertions, inference_seconds, RTF.
+3.3 Milestone 1 completion criteria
+All three models load and infer locally on the server GPU.
+One uploaded audio clip can be run through all three models without re-uploading.
+At least 20 Kinyarwanda test recordings are stored with reference transcripts for repeatable comparison.
+The server does not crash on stereo audio, non-16-kHz audio, empty audio, or an unsupported file type.
+4. Ayush - Milestone 1: Translation Server
+Build one Gradio translation server around NLLB-200 distilled 600M for Kinyarwanda, English, and French. The server must support all six directed language pairs and return exact source/target metadata.
+Model
+facebook/nllb-200-distilled-600M
+Languages
+Kinyarwanda = kin_Latn; English = eng_Latn; French = fra_Latn.
+Primary result
+Translated text plus token counts, language codes, and inference timing.
+4.1 Required Gradio inputs
+Source text box.
+Source language dropdown: Kinyarwanda / English / French.
+Target language dropdown: Kinyarwanda / English / French.
+Optional 'Back translate' checkbox for evaluation only.
+4.2 Required outputs
+Translated text.
+Exact NLLB source and target codes used.
+Input character count and token count.
+Output token count.
+Inference time.
+If back-translation is enabled: the back-translated string in a separate field; do not overwrite the primary translation.
+4.3 Required JSON contract
+{  "task": "translation",  "model": "facebook/nllb-200-distilled-600M",  "input_metadata": {    "source_language": "Kinyarwanda",    "source_code": "kin_Latn",    "target_language": "English",    "target_code": "eng_Latn",    "input_characters": 0,    "input_tokens": 0  },  "result": {    "translated_text": "string",    "output_tokens": 0,    "back_translation": "string or null"  },  "timing": {    "inference_seconds": 0.0  }}
+4.4 Required test set
+At least 30 fixed phrases total.
+Include symptoms, body parts, negations, quantities/numbers, symptom duration, referral instructions, pain descriptions, and urgent phrases.
+At least five phrases must specifically test negation (for example, 'no fever' vs 'fever').
+At least five phrases must contain numbers, dates, temperatures, or durations.
+4.5 Milestone 1 completion criteria
+All six translation directions work in one server.
+Invalid source=target selections are rejected before inference.
+Long text is handled explicitly: either chunked with documented behavior or rejected with a clear maximum-length message.
+A CSV export records source text, translated text, source code, target code, token counts, and inference time.
+5. Shauryeh - Milestone 1: Kinyarwanda Text-to-Speech Server
+Build one Gradio TTS server using Meta MMS-TTS-KIN. The server converts Kinyarwanda text into a playable waveform and a saved WAV file while returning reproducibility and timing metadata.
+Model
+facebook/mms-tts-kin
+Native input
+Kinyarwanda text tokenized with the checkpoint tokenizer.
+Native output
+Generated waveform tensor; model sampling rate = 16,000 Hz.
+5.1 Required Gradio inputs
+Kinyarwanda text box.
+Example-phrase dropdown populated with phrases.
+Optional random seed field; the VITS duration predictor is stochastic, so a seed is required for repeatable audio.
+5.2 Required outputs
+Playable audio widget.
+Downloadable WAV file.
+Sampling rate.
+Generated duration in seconds.
+Inference time and real-time factor.
+Seed used.
+5.3 Required JSON contract
+{  "task": "tts",  "model": "facebook/mms-tts-kin",  "input_metadata": {    "text": "string",    "characters": 0,    "seed": 1234  },  "result": {    "audio_file": "path/to/output.wav",    "sample_rate_hz": 16000,    "duration_seconds": 0.0  },  "timing": {    "inference_seconds": 0.0,    "real_time_factor": 0.0  }}
+5.4 Required phrase library
+Greeting/intake prompt.
+Symptom question.
+Follow-up question.
+Routine referral statement.
+Urgent referral statement.
+Project disclaimer.
+5.5 Milestone 1 completion criteria
+Arbitrary Kinyarwanda text generates playable audio locally.
+The WAV is written at the model's native 16 kHz sampling rate.
+The same text + seed can be regenerated reproducibly as closely as the model permits.
+A batch mode can generate the entire standard phrase library and save all WAV files.
+6. Milestone 2 - Medical Image Category Servers
+Each student builds four additional Gradio servers. Each server corresponds to one image-analysis category. If multiple models belong to the category, the server must expose a model dropdown rather than creating separate servers.
+Student
+Category
+Model(s)
+Keller
+General Medical Photo Analysis
+google/medgemma-1.5-4b-it; google/medgemma-4b-it
+Keller
+General Medical Zero-Shot Classification
+google/medsiglip-448
+Keller
+General Wound Analysis
+QianGroup/willie-weights
+Keller
+General Vision Baseline
+Qwen/Qwen2.5-VL-3B-Instruct; Qwen/Qwen2.5-VL-7B-Instruct behind vLLM
+Ayush
+Rash / Inflammatory Skin
+RevelaCap/clinical-skin-condition-v1
+Ayush
+Infectious / Parasitic Skin
+Radubotchway/dermaid-skin-condition-classifier
+Ayush
+Skin Lesion Taxonomy
+skintaglabs/siglip-skin-lesion-classifier
+Ayush
+Broader 14-Class Skin Taxonomy
+diddoe/skin-lesion-classifiers
+Shauryeh
+Wound Type
+PayamFard123/dermaintel-wound-classifier
+Shauryeh
+Diabetic Foot
+RuthvikBandari/DiaFoot.AI
+Shauryeh
+Pressure Injury
+MrCzaro/Pressure_sore_classifier_YOLO
+Shauryeh
+Oral / Mouth
+nsr51324/Oral_Diseases_Image_Classification
+Standard image-server rule: return the model's native/derived quantitative output in JSON and show the same information visually in Gradio. Do not replace classifier scores with an LLM-generated narrative.
+7. Keller - Milestone 2 Image Servers
+7.1 General Medical Photo Analysis
+Hugging Face
+google/medgemma-1.5-4b-it; google/medgemma-4b-it
+Model type
+Medical vision-language model (multimodal generative transformer).
+Native model input
+One medical photograph + text prompt. MedGemma 1.5 normalizes images to 896 x 896 internally.
+Native model output
+Generated text tokens. The server must prompt the model to return structured JSON and separately preserve the raw generated text.
+Required Gradio Inputs
+Image upload
+Model dropdown
+Editable analysis prompt
+JSON-only mode checkbox
+Required Gradio Outputs
+Raw generated response
+Validated/parsed JSON
+Parse status
+Inference time
+Required JSON Contract
+{  "task": "general_medical_photo_analysis",  "model": "google/medgemma-1.5-4b-it",  "result": {    "body_region": "string or null",    "image_quality": {      "usable": true,      "issues": [        "string"      ]    },    "primary_visual_category": "wound|rash|lesion|swelling|discoloration|oral|other|normal|uncertain",    "visible_findings": [      {        "finding": "string",        "location": "string or null",        "description": "string"      }    ],    "uncertainties": [      "string"    ]  },  "raw_generation": "string",  "json_parse_success": true}
+Acceptance Criteria
+The default system prompt explicitly requests the schema above.
+If generated JSON is invalid, return raw_generation and json_parse_success=false; do not fabricate missing fields.
+Both MedGemma checkpoints must use the same Gradio inputs and JSON structure.
+7.2 General Medical Zero-Shot Classification
+Hugging Face
+google/medsiglip-448
+Model type
+Medical image-text dual encoder / contrastive embedding model.
+Native model input
+One image plus a user-supplied list of candidate text labels. Image is processed at the checkpoint's 448-pixel resolution.
+Native model output
+Image embedding + text embeddings; similarity/logit scores between the image and each candidate label.
+Required Gradio Inputs
+Image upload
+Multiline candidate-label box
+Preset label set dropdown
+Required Gradio Outputs
+Ranked labels
+Raw similarity/logit score per label
+Optional application-side softmax-normalized score
+Top label
+Inference time
+Required JSON Contract
+{  "task": "medical_zero_shot_classification",  "model": "google/medsiglip-448",  "result": {    "ranked_labels": [      {        "label": "string",        "similarity_score": 0.0,        "normalized_score": 0.0      }    ],    "top_label": "string"  },  "warnings": [    "normalized_score is application-derived and is not a calibrated clinical probability"  ]}
+Acceptance Criteria
+Candidate labels are never hard-coded as the only allowed labels.
+The UI displays both raw similarity and normalized ranking.
+The JSON warning must make clear that normalized scores are not calibrated disease probabilities.
+7.3 General Wound Analysis
+Hugging Face
+QianGroup/willie-weights
+Model type
+Unified wound computer-vision framework: image classification + wound segmentation + segmentation-derived localization.
+Native model input
+Clinical wound photograph. Model-size dropdown: Mini / Base / XL. Use the repository's matching classification and segmentation checkpoints.
+Native model output
+Five-class wound classification plus binary wound mask. Localization is derived from the predicted mask.
+Required Gradio Inputs
+Wound photograph
+WILLIE size dropdown: Mini/Base/XL
+Segmentation decoder option if applicable
+Required Gradio Outputs
+Top wound class
+All five class scores
+Mask overlay
+Downloadable mask
+Bounding box derived from mask
+Pixel/relative wound area
+Inference time
+Required JSON Contract
+{  "task": "general_wound_analysis",  "model": "QianGroup/willie-weights",  "result": {    "classification": {      "top_class": "diabetic|pressure|surgical|venous|no_wound",      "scores": {        "diabetic": 0.0,        "pressure": 0.0,        "surgical": 0.0,        "venous": 0.0,        "no_wound": 0.0      }    },    "segmentation": {      "mask_file": "path/to/mask.png",      "wound_pixels": 0,      "relative_area": 0.0    },    "localization": {      "bbox_xyxy": [        0,        0,        0,        0      ]    }  }}
+Acceptance Criteria
+Classification, segmentation, and localization all run from the same uploaded image.
+Bounding box must be computed from the segmentation output rather than guessed.
+Mini/Base/XL use the same JSON schema.
+7.4 General Vision Baseline via vLLM
+Hugging Face
+Qwen/Qwen2.5-VL-3B-Instruct; Qwen/Qwen2.5-VL-7B-Instruct
+Model type
+General-purpose multimodal vision-language model served behind vLLM.
+Native model input
+One image + free-text prompt sent through the vLLM endpoint using the selected 3B or 7B model.
+Native model output
+Generated text completion. Server must request the same structured observation schema used for MedGemma so the two VLMs can be compared.
+Required Gradio Inputs
+Image upload
+Model dropdown: 3B/7B
+Prompt box
+vLLM endpoint configuration
+Required Gradio Outputs
+Raw response
+Parsed JSON
+Parse status
+Selected model
+Inference time
+Required JSON Contract
+{  "task": "general_vision_baseline",  "model": "Qwen/Qwen2.5-VL-7B-Instruct",  "result": {    "body_region": "string or null",    "image_quality": {      "usable": true,      "issues": [        "string"      ]    },    "primary_visual_category": "string",    "visible_findings": [      {        "finding": "string",        "location": "string or null",        "description": "string"      }    ],    "uncertainties": [      "string"    ]  },  "raw_generation": "string",  "json_parse_success": true}
+Acceptance Criteria
+3B and 7B models are accessed through one Gradio server.
+Use the same structured output prompt as MedGemma whenever possible.
+If vLLM structured output / JSON schema enforcement is available in the deployed version, use it.
+8. Ayush - Milestone 2 Image Servers
+8.1 Rash / Inflammatory Skin
+Hugging Face
+RevelaCap/clinical-skin-condition-v1
+Model type
+EfficientNet-B0 image classifier with a five-class head.
+Native model input
+Clinical/macroscopic RGB skin photograph. Resize to 224 x 224; ImageNet normalization.
+Native model output
+Five logits converted with softmax to five class probabilities.
+Required Gradio Inputs
+Clinical skin photograph
+Required Gradio Outputs
+Top class
+All five probabilities
+Confidence bar chart
+Inference time
+Required JSON Contract
+{  "task": "rash_inflammatory_skin",  "model": "RevelaCap/clinical-skin-condition-v1",  "result": {    "top_class": "string",    "scores": {      "eczema_dermatitis": 0.0,      "urticaria_allergic_reaction": 0.0,      "folliculitis_acne_like": 0.0,      "psoriasis_papulosquamous": 0.0,      "lesion_dermoscopic_review_recommended": 0.0    }  }}
+Acceptance Criteria
+Reject or warn on non-RGB input after conversion.
+Do not label the lesion-routing class as cancer; preserve the repository wording.
+8.2 Infectious / Parasitic Skin
+Hugging Face
+Radubotchway/dermaid-skin-condition-classifier
+Model type
+MobileNetV2 transfer-learning classifier with 9-way softmax output.
+Native model input
+RGB skin photograph resized to 128 x 128 and rescaled to [0,1].
+Native model output
+Nine softmax probabilities in class_names.txt order.
+Required Gradio Inputs
+Skin-condition photograph
+Required Gradio Outputs
+Top class
+All nine class probabilities
+Inference time
+Required JSON Contract
+{  "task": "infectious_parasitic_skin",  "model": "Radubotchway/dermaid-skin-condition-classifier",  "result": {    "top_class": "string",    "scores": {      "cellulitis": 0.0,      "impetigo": 0.0,      "clear_skin": 0.0,      "athletes_foot": 0.0,      "nail_fungus": 0.0,      "ringworm": 0.0,      "cutaneous_larva_migrans": 0.0,      "chicken_pox": 0.0,      "shingles": 0.0    }  }}
+Acceptance Criteria
+Class order must be loaded from the repository class_names.txt, not manually assumed in code.
+Display a warning that the model was trained on a small research dataset.
+8.3 Skin Lesion Taxonomy
+Hugging Face
+skintaglabs/siglip-skin-lesion-classifier
+Model type
+Fine-tuned SigLIP vision transformer with lesion condition and optional binary triage classifier artifacts.
+Native model input
+Skin-lesion image processed with the SigLIP 384-pixel image processor.
+Native model output
+10-class condition scores; repository also supplies separate binary benign/malignant classifier artifacts.
+Required Gradio Inputs
+Skin-lesion photograph
+Output mode dropdown: 10-class taxonomy / binary triage / both
+Required Gradio Outputs
+10-class ranking
+Optional benign/malignant probabilities
+Top condition
+Inference time
+Required JSON Contract
+{  "task": "skin_lesion_taxonomy",  "model": "skintaglabs/siglip-skin-lesion-classifier",  "result": {    "condition_estimation": {      "top_class": "string",      "scores": {        "melanoma": 0.0,        "bcc": 0.0,        "scc": 0.0,        "actinic_keratosis": 0.0,        "melanocytic_nevus": 0.0,        "seborrheic_keratosis": 0.0,        "dermatofibroma": 0.0,        "vascular_lesion": 0.0,        "non_neoplastic": 0.0,        "other_unknown": 0.0      }    },    "binary_triage": {      "benign_probability": "number or null",      "malignant_probability": "number or null",      "classifier_artifact": "string or null"    }  }}
+Acceptance Criteria
+Condition estimation and binary triage are treated as distinct outputs.
+If the binary classifier is not loaded, return nulls rather than deriving benign/malignant from the 10-class scores.
+8.4 Broader 14-Class Skin Taxonomy
+Hugging Face
+diddoe/skin-lesion-classifiers
+Model type
+Six alternative PyTorch image classifiers: two custom CNNs and four KAN-ViT hybrid architectures.
+Native model input
+Skin image; preprocessing must match the selected architecture from the accompanying project code.
+Native model output
+14 logits converted to 14 class probabilities.
+Required Gradio Inputs
+Skin image
+Model dropdown for the six checkpoints
+Required Gradio Outputs
+Top class
+All 14 probabilities
+Selected architecture
+Inference time
+Required JSON Contract
+{  "task": "broad_skin_taxonomy_14_class",  "model": "diddoe/skin-lesion-classifiers",  "result": {    "selected_checkpoint": "string",    "top_class": "string",    "scores": [      {        "class_index": 0,        "label": "string",        "probability": 0.0      }    ]  }}
+Acceptance Criteria
+Load the 14 label names from the associated repository/dataset mapping and include them in JSON; do not invent labels from memory.
+All six checkpoints must return the same scores array structure.
+At minimum, implement the repository's best-performing documented checkpoint plus one alternate checkpoint for comparison.
+9. Shauryeh - Milestone 2 Image Servers
+9.1 Wound Type
+Hugging Face
+PayamFard123/dermaintel-wound-classifier
+Model type
+ViT-Base image classifier fine-tuned for seven wound categories.
+Native model input
+RGB wound image processed to the checkpoint's 224 x 224 input through ViTImageProcessor.
+Native model output
+Seven class logits converted to softmax probabilities.
+Required Gradio Inputs
+Wound photograph
+Required Gradio Outputs
+Top wound type
+All seven probabilities
+Inference time
+Required JSON Contract
+{  "task": "wound_type",  "model": "PayamFard123/dermaintel-wound-classifier",  "result": {    "top_class": "string",    "scores": {      "pressure_ulcer_injury": 0.0,      "venous_ulcer": 0.0,      "arterial_ulcer": 0.0,      "diabetic_ulcer": 0.0,      "surgical_wound": 0.0,      "traumatic_wound": 0.0,      "normal_healthy_skin": 0.0    }  }}
+Acceptance Criteria
+Use the model's config/id2label mapping when available and verify it against the published seven-class order.
+Show all seven scores, not only the argmax class.
+9.2 Diabetic Foot
+Hugging Face
+RuthvikBandari/DiaFoot.AI
+Model type
+Cascaded multi-task model: DINOv2-based 3-class triage classifier + DINOv2/UPerNet wound segmenter.
+Native model input
+Foot photograph.
+Native model output
+Stage 1: Healthy / Non-DFU / DFU classification. Stage 2: binary wound segmentation when a wound is present. Repository pipeline also measures wound area in mm² when its scale assumptions are satisfied.
+Required Gradio Inputs
+Foot photograph
+Required Gradio Outputs
+Three triage probabilities
+Top triage class
+Wound mask overlay
+Mask download
+Wound area output when valid
+Inference time
+Required JSON Contract
+{  "task": "diabetic_foot",  "model": "RuthvikBandari/DiaFoot.AI",  "result": {    "triage": {      "top_class": "healthy|non_dfu|dfu",      "scores": {        "healthy": 0.0,        "non_dfu": 0.0,        "dfu": 0.0      }    },    "segmentation": {      "mask_file": "path/to/mask.png or null",      "wound_pixels": "integer or null",      "relative_area": "number or null",      "area_mm2": "number or null"    }  }}
+Acceptance Criteria
+Do not report area_mm2 unless the repository's required calibration/scale assumptions are actually met.
+If classification indicates no wound, segmentation may be skipped and mask fields returned as null.
+9.3 Pressure Injury
+Hugging Face
+MrCzaro/Pressure_sore_classifier_YOLO
+Model type
+Two-stage ensemble of Ultralytics YOLO image-classification models.
+Native model input
+Clinical pressure-sore photograph.
+Native model output
+Stage 1 averages three binary-model softmax outputs for Pressure Sore vs No Pressure Sore. If positive, Stage 2 averages three multiclass models for Stage I / II / III / IV.
+Required Gradio Inputs
+Clinical pressure-sore photograph
+Required Gradio Outputs
+Binary ensemble probabilities
+Pressure-sore present/absent result
+If present: four staging probabilities and top stage
+Per-model probabilities in an expandable debug table
+Inference time
+Required JSON Contract
+{  "task": "pressure_injury",  "model": "MrCzaro/Pressure_sore_classifier_YOLO",  "result": {    "stage1": {      "pressure_sore_probability": 0.0,      "no_pressure_sore_probability": 0.0,      "detected": true    },    "stage2": {      "executed": true,      "top_stage": "I|II|III|IV|null",      "scores": {        "stage_I": 0.0,        "stage_II": 0.0,        "stage_III": 0.0,        "stage_IV": 0.0      }    }  }}
+Acceptance Criteria
+Implement the published 3-model average for Stage 1 and 3-model average for Stage 2.
+Stage 2 must not run when Stage 1 returns No Pressure Sore.
+Do not collapse the two stages into one fake five-class probability distribution.
+9.4 Oral / Mouth
+Hugging Face
+nsr51324/Oral_Diseases_Image_Classification
+Model type
+ImageNet-pretrained ResNet50 fine-tuned as a six-class intraoral image classifier.
+Native model input
+Single intraoral photograph preprocessed with the repository's ResNet50 inference transform.
+Native model output
+Six class logits converted to probabilities.
+Required Gradio Inputs
+Intraoral photograph
+Required Gradio Outputs
+Top oral condition
+All six class probabilities
+Inference time
+Required JSON Contract
+{  "task": "oral_mouth",  "model": "nsr51324/Oral_Diseases_Image_Classification",  "result": {    "top_class": "string",    "scores": {      "calculus": 0.0,      "caries": 0.0,      "gingivitis": 0.0,      "ulcers": 0.0,      "tooth_discoloration": 0.0,      "hypodontia": 0.0    }  }}
+Acceptance Criteria
+Verify class-index order against the repository before hard-coding JSON keys.
+Return the complete six-class score distribution.
+10. Final Deliverables for Each Milestone
+10.1 Milestone 1 submission package
+Source code for the Gradio server.
+requirements.txt with pinned major package versions.
+README with exact launch command and expected port.
+At least 3 screenshots of the running interface.
+Saved benchmark/test inputs and outputs.
+JSON example for every model path in the server.
+Short notes on model-loading problems, GPU memory use, and any unresolved issues.
+10.2 Milestone 2 submission package
+Four independent category servers per student.
+At least five test images per category using public/non-sensitive examples.
+One saved JSON result per test image.
+For classifiers: full class-score distribution, not just top-1 label.
+For segmenters: saved mask plus quantitative mask metadata.
+For generative VLMs: raw text plus parsed JSON and parse-success flag.
+10.3 Definition of 'working'
+A server is considered working only when I am able to start it from the README, open the Gradio page, submit a valid input, obtain the expected human-readable output and JSON output, and reproduce the result path without editing the source code. Do not worry too much about ‘working’ for now as we will work through any server difficulties. 
+10.4 Later integration target
+These servers are intentionally independent in this phase. Later, the ASR, translation, TTS, medical-image category servers, and Qwen vLLM endpoint can be connected behind a single application orchestrator. The standardized JSON contracts in this document are intended to make that integration straightforward.
+Appendix A - Hugging Face Model Repositories
+https://huggingface.co/badrex/w2v-bert-2.0-kinyarwanda-asr
+https://huggingface.co/leophill/whisper-large-v3-turbo-sw-kinyarwanda
+https://huggingface.co/facebook/mms-1b-all
+https://huggingface.co/facebook/nllb-200-distilled-600M
+https://huggingface.co/facebook/mms-tts-kin
+https://huggingface.co/google/medgemma-1.5-4b-it
+https://huggingface.co/google/medgemma-4b-it
+https://huggingface.co/google/medsiglip-448
+https://huggingface.co/QianGroup/willie-weights
+https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct
+https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct
+https://huggingface.co/RevelaCap/clinical-skin-condition-v1
+https://huggingface.co/Radubotchway/dermaid-skin-condition-classifier
+https://huggingface.co/skintaglabs/siglip-skin-lesion-classifier
+https://huggingface.co/diddoe/skin-lesion-classifiers
+https://huggingface.co/PayamFard123/dermaintel-wound-classifier
+https://huggingface.co/RuthvikBandari/DiaFoot.AI
+https://huggingface.co/MrCzaro/Pressure_sore_classifier_YOLO
+https://huggingface.co/nsr51324/Oral_Diseases_Image_Classification

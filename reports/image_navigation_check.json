@@ -1,0 +1,31 @@
+{
+  "device": "GPU / CUDA + libmtmd",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "raw_generation": "{\"tool_calls\":[{\"name\":\"offer_action\",\"arguments\":{\"action\":\"OpenImageAnalysis\",\"label\":\"Analyze Image\",\"record_id\":null}}],\"text\":\"Please upload the image you want to analyze.\"}",
+  "result": {
+    "actions": [
+      {
+        "action": "OpenImageAnalysis",
+        "label": "Analyze Image",
+        "record_id": null
+      }
+    ],
+    "context_tokens": 16384,
+    "input_tokens": 407,
+    "output_tokens": 41,
+    "text": "Please upload the image you want to analyze."
+  },
+  "runtime": {
+    "model_load_count": 1,
+    "resident_model": true
+  },
+  "status": "ok",
+  "task": "chat",
+  "timing": {
+    "inference_seconds": 4.7539017
+  },
+  "warnings": [
+    "Research assistant; not a diagnosis."
+  ]
+}

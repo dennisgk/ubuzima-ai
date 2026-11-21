@@ -1,0 +1,180 @@
+[
+  {
+    "language": "en",
+    "reference_text": "My headache started yesterday. The pain is five out of ten.",
+    "synthesis": {
+      "device": "CPU / ONNX Runtime",
+      "model": "Piper/en",
+      "model_revision": "e9c8a39444359388adaa94255becb37a5a2b8e51",
+      "result": {
+        "audio_file": "reports/private/speech-check\\en.wav",
+        "duration_seconds": 3.8249433106575963,
+        "sample_rate_hz": 22050
+      },
+      "status": "ok",
+      "task": "tts",
+      "timing": {
+        "inference_seconds": 0.3812857
+      }
+    },
+    "synthetic_speech": true,
+    "transcription": {
+      "device": "CPU / whisper.cpp in process",
+      "input_metadata": {
+        "decoder_language": "en",
+        "duration_seconds": 3.8249375,
+        "language": "en",
+        "sample_rate_hz": 16000
+      },
+      "model": "leophill/whisper-large-v3-turbo-sw-kinyarwanda",
+      "model_revision": "9452ea1f2cc9cd371af3e7e17f8dd4dd408dae1f",
+      "result": {
+        "text": "My headache started yesterday. The pain is 5 out of 10."
+      },
+      "status": "ok",
+      "task": "asr",
+      "timing": {
+        "inference_seconds": 20.6456426
+      }
+    },
+    "waveform_rms": 0.09210201352834702
+  },
+  {
+    "language": "fr",
+    "reference_text": "J'ai mal à la tête depuis hier. La douleur est de cinq sur dix.",
+    "synthesis": {
+      "device": "CPU / ONNX Runtime",
+      "model": "Piper/fr",
+      "model_revision": "e9c8a39444359388adaa94255becb37a5a2b8e51",
+      "result": {
+        "audio_file": "reports/private/speech-check\\fr.wav",
+        "duration_seconds": 4.579591836734694,
+        "sample_rate_hz": 22050
+      },
+      "status": "ok",
+      "task": "tts",
+      "timing": {
+        "inference_seconds": 0.5127946
+      }
+    },
+    "synthetic_speech": true,
+    "transcription": {
+      "device": "CPU / whisper.cpp in process",
+      "input_metadata": {
+        "decoder_language": "fr",
+        "duration_seconds": 4.5795625,
+        "language": "fr",
+        "sample_rate_hz": 16000
+      },
+      "model": "leophill/whisper-large-v3-turbo-sw-kinyarwanda",
+      "model_revision": "9452ea1f2cc9cd371af3e7e17f8dd4dd408dae1f",
+      "result": {
+        "text": "J'ai mal à la tête depuis hier. La douleur est de 5 sur 10."
+      },
+      "status": "ok",
+      "task": "asr",
+      "timing": {
+        "inference_seconds": 27.9444608
+      }
+    },
+    "waveform_rms": 0.0767906978726387
+  },
+  {
+    "language": "rw",
+    "reference_text": "Ndumva mbabara mu mutwe.",
+    "synthesis": {
+      "device": "CPU / ONNX Runtime",
+      "input_metadata": {
+        "characters": 24,
+        "seed": 1234,
+        "token_ids": [
+          0,
+          5,
+          0,
+          18,
+          0,
+          3,
+          0,
+          8,
+          0,
+          23,
+          0,
+          1,
+          0,
+          43,
+          0,
+          8,
+          0,
+          6,
+          0,
+          1,
+          0,
+          6,
+          0,
+          1,
+          0,
+          7,
+          0,
+          1,
+          0,
+          43,
+          0,
+          8,
+          0,
+          3,
+          0,
+          43,
+          0,
+          8,
+          0,
+          3,
+          0,
+          14,
+          0,
+          12,
+          0,
+          4,
+          0
+        ]
+      },
+      "model": "facebook/mms-tts-kin",
+      "model_revision": "71d00a03419b9bfd203a6bfa4d6bc565cbe3c4e0",
+      "result": {
+        "audio_file": "reports/private/speech-check\\rw.wav",
+        "duration_seconds": 1.264,
+        "sample_rate_hz": 16000
+      },
+      "status": "ok",
+      "task": "tts",
+      "timing": {
+        "inference_seconds": 0.4351888,
+        "real_time_factor": 0.34429493670886074
+      },
+      "warnings": [
+        "Listening review and source stochastic waveform parity pending.",
+        "This export supports fixed seed 1234 only."
+      ]
+    },
+    "synthetic_speech": true,
+    "transcription": {
+      "device": "CPU / whisper.cpp in process",
+      "input_metadata": {
+        "decoder_language": "sw",
+        "duration_seconds": 1.264,
+        "language": "rw",
+        "sample_rate_hz": 16000
+      },
+      "model": "leophill/whisper-large-v3-turbo-sw-kinyarwanda",
+      "model_revision": "9452ea1f2cc9cd371af3e7e17f8dd4dd408dae1f",
+      "result": {
+        "text": "Nubumva amabara mu mutwe."
+      },
+      "status": "ok",
+      "task": "asr",
+      "timing": {
+        "inference_seconds": 27.1496286
+      }
+    },
+    "waveform_rms": 0.03877381235361099
+  }
+]

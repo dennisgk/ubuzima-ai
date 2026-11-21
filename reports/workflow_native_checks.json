@@ -1,0 +1,110 @@
+[
+  {
+    "device": "GPU / CUDA + libmtmd",
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "{\"tool_calls\":[{\"name\":\"offer_action\",\"arguments\":{\"action\":\"OpenForm\",\"label\":\"Fill out symptom form\",\"record_id\":null}}],\"text\":\"You can fill out the symptom form here.\"}",
+    "result": {
+      "actions": [
+        {
+          "action": "OpenForm",
+          "label": "Fill out symptom form",
+          "record_id": null
+        }
+      ],
+      "output_tokens": 41,
+      "text": "You can fill out the symptom form here."
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "chat",
+    "timing": {
+      "inference_seconds": 2.0939666
+    },
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  },
+  {
+    "device": "GPU / CUDA + libmtmd",
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "{\"tool_calls\":[{\"name\":\"offer_action\",\"arguments\":{\"action\":\"OpenImageAnalysis\",\"label\":\"Analyze Image\",\"record_id\":null}}],\"text\":\"Would you like to analyze this image?\"}",
+    "result": {
+      "actions": [
+        {
+          "action": "OpenImageAnalysis",
+          "label": "Analyze Image",
+          "record_id": null
+        }
+      ],
+      "output_tokens": 40,
+      "text": "Would you like to analyze this image?"
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "chat",
+    "timing": {
+      "inference_seconds": 2.0277796
+    },
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  },
+  {
+    "device": "GPU / CUDA + libmtmd",
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "urticaria_allergic_reaction",
+    "result": {
+      "actions": [],
+      "output_tokens": 6,
+      "text": "urticaria_allergic_reaction"
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "chat",
+    "timing": {
+      "inference_seconds": 0.4363133
+    },
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  },
+  {
+    "device": "GPU / CUDA + libmtmd",
+    "json_parse_success": false,
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "{\n  \"body_region\": \"Unknown\",\n  \"image_quality\": {\n    \"usable\": true,\n    \"issues\": []\n  },\n  \"primary_visual_category\": \"Solid Color\",\n  \"visible_findings\": [\n    {\n      \"finding\": \"Solid Red Color\",\n      \"location\": \"Entire Image\",\n      \"description\": \"The image is uniformly red.\"\n    }\n  ],\n  \"uncertainties\": [\n    \"The image is a solid color, so specific features or abnormalities cannot be identified.\"\n  ]\n}",
+    "result": null,
+    "routing": {
+      "automatic": true,
+      "raw_decision": "{\n  \"model\": \"general_vision\",\n  \"reason\": \"The image is a solid red color and does not contain any visible medical or diagnostic information.\"\n}",
+      "reason": "The image is a solid red color and does not contain any visible medical or diagnostic information.",
+      "router_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "selected_model": "Qwen/Qwen2.5-VL-3B-Instruct"
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "general_vision_baseline",
+    "timing": {
+      "inference_seconds": 6.0380112
+    },
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  }
+]

@@ -1,0 +1,204 @@
+[
+  {
+    "output": {
+      "device": "GPU / CUDA + libmtmd",
+      "json_parse_success": true,
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "raw_generation": "{\n  \"body_region\": \"unknown\",\n  \"image_quality\": {\n    \"usable\": true,\n    \"issues\": []\n  },\n  \"primary_visual_category\": \"uncertain\",\n  \"visible_findings\": [\n    {\n      \"finding\": \"solid\",\n      \"location\": \"unknown\",\n      \"description\": \"solid color\"\n    }\n  ],\n  \"uncertainties\": [\n    \"The image is a solid color, providing no specific visual information about the body region or any visible features.\",\n    \"The primary visual category is uncertain as the image lacks identifiable features.\",\n    \"The image quality is usable, but there are no issues reported.\"\n  ]\n}",
+      "result": {
+        "body_region": "unknown",
+        "image_quality": {
+          "issues": [],
+          "usable": true
+        },
+        "primary_visual_category": "uncertain",
+        "uncertainties": [
+          "The image is a solid color, providing no specific visual information about the body region or any visible features.",
+          "The primary visual category is uncertain as the image lacks identifiable features.",
+          "The image quality is usable, but there are no issues reported."
+        ],
+        "visible_findings": [
+          {
+            "description": "solid color",
+            "finding": "solid",
+            "location": "unknown"
+          }
+        ]
+      },
+      "routing": {
+        "automatic": true,
+        "raw_decision": "{\n  \"model\": \"general_vision\",\n  \"reason\": \"The image is a solid red color and does not contain any visible medical or skin-related content.\"\n}",
+        "reason": "The image is a solid red color and does not contain any visible medical or skin-related content.",
+        "router_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "selected_model": "Qwen/Qwen2.5-VL-3B-Instruct"
+      },
+      "runtime": {
+        "model_load_count": 1,
+        "resident_model": true
+      },
+      "status": "ok",
+      "task": "general_vision_baseline",
+      "timing": {
+        "inference_seconds": 8.4158441
+      },
+      "warnings": [
+        "Research assistant; not a diagnosis."
+      ]
+    },
+    "source_dimensions": [
+      224,
+      224
+    ]
+  },
+  {
+    "output": {
+      "device": "GPU / CUDA + libmtmd",
+      "json_parse_success": true,
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "raw_generation": "{\n  \"body_region\": \"Unknown\",\n  \"image_quality\": {\n    \"usable\": true,\n    \"issues\": []\n  },\n  \"primary_visual_category\": \"uncertain\",\n  \"visible_findings\": [\n    {\n      \"finding\": \"Red color\",\n      \"location\": \"Entire image\",\n      \"description\": \"Uniform red hue\"\n    }\n  ],\n  \"uncertainties\": [\n    \"The image is entirely red, making it difficult to identify specific features or abnormalities.\"\n  ]\n}",
+      "result": {
+        "body_region": "Unknown",
+        "image_quality": {
+          "issues": [],
+          "usable": true
+        },
+        "primary_visual_category": "uncertain",
+        "uncertainties": [
+          "The image is entirely red, making it difficult to identify specific features or abnormalities."
+        ],
+        "visible_findings": [
+          {
+            "description": "Uniform red hue",
+            "finding": "Red color",
+            "location": "Entire image"
+          }
+        ]
+      },
+      "routing": {
+        "automatic": true,
+        "raw_decision": "{\n  \"model\": \"general_vision\",\n  \"reason\": \"The image is a solid red color and does not contain any visible medical or skin-related content.\"\n}",
+        "reason": "The image is a solid red color and does not contain any visible medical or skin-related content.",
+        "router_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "selected_model": "Qwen/Qwen2.5-VL-3B-Instruct"
+      },
+      "runtime": {
+        "model_load_count": 1,
+        "resident_model": true
+      },
+      "status": "ok",
+      "task": "general_vision_baseline",
+      "timing": {
+        "inference_seconds": 6.0348703
+      },
+      "warnings": [
+        "Research assistant; not a diagnosis."
+      ]
+    },
+    "source_dimensions": [
+      4032,
+      3024
+    ]
+  },
+  {
+    "output": {
+      "device": "GPU / CUDA + libmtmd",
+      "json_parse_success": true,
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "raw_generation": "{\n  \"body_region\": \"Unknown\",\n  \"image_quality\": {\n    \"usable\": true,\n    \"issues\": []\n  },\n  \"primary_visual_category\": \"uncertain\",\n  \"visible_findings\": [\n    {\n      \"finding\": \"Red color\",\n      \"location\": \"Entire image\",\n      \"description\": \"Uniform red hue\"\n    }\n  ],\n  \"uncertainties\": [\n    \"The image is entirely red, making it difficult to identify specific features or abnormalities.\"\n  ]\n}",
+      "result": {
+        "body_region": "Unknown",
+        "image_quality": {
+          "issues": [],
+          "usable": true
+        },
+        "primary_visual_category": "uncertain",
+        "uncertainties": [
+          "The image is entirely red, making it difficult to identify specific features or abnormalities."
+        ],
+        "visible_findings": [
+          {
+            "description": "Uniform red hue",
+            "finding": "Red color",
+            "location": "Entire image"
+          }
+        ]
+      },
+      "routing": {
+        "automatic": true,
+        "raw_decision": "{\n  \"model\": \"general_vision\",\n  \"reason\": \"The image is a solid red color and does not contain any visible medical or skin-related content.\"\n}",
+        "reason": "The image is a solid red color and does not contain any visible medical or skin-related content.",
+        "router_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "selected_model": "Qwen/Qwen2.5-VL-3B-Instruct"
+      },
+      "runtime": {
+        "model_load_count": 1,
+        "resident_model": true
+      },
+      "status": "ok",
+      "task": "general_vision_baseline",
+      "timing": {
+        "inference_seconds": 6.3073847
+      },
+      "warnings": [
+        "Research assistant; not a diagnosis."
+      ]
+    },
+    "source_dimensions": [
+      3024,
+      4032
+    ]
+  },
+  {
+    "output": {
+      "device": "GPU / CUDA + libmtmd",
+      "json_parse_success": true,
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "raw_generation": "{\n  \"body_region\": \"unknown\",\n  \"image_quality\": {\n    \"usable\": true,\n    \"issues\": []\n  },\n  \"primary_visual_category\": \"uncertain\",\n  \"visible_findings\": [\n    {\n      \"finding\": \"unspecified\",\n      \"location\": \"unspecified\",\n      \"description\": \"unspecified\"\n    }\n  ],\n  \"uncertainties\": [\n    \"unspecified\"\n  ]\n}",
+      "result": {
+        "body_region": "unknown",
+        "image_quality": {
+          "issues": [],
+          "usable": true
+        },
+        "primary_visual_category": "uncertain",
+        "uncertainties": [
+          "unspecified"
+        ],
+        "visible_findings": [
+          {
+            "description": "unspecified",
+            "finding": "unspecified",
+            "location": "unspecified"
+          }
+        ]
+      },
+      "routing": {
+        "automatic": true,
+        "raw_decision": "{\n  \"model\": \"general_vision\",\n  \"reason\": \"The visible content does not match any of the classifier scopes provided.\"\n}",
+        "reason": "The visible content does not match any of the classifier scopes provided.",
+        "router_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "selected_model": "Qwen/Qwen2.5-VL-3B-Instruct"
+      },
+      "runtime": {
+        "model_load_count": 1,
+        "resident_model": true
+      },
+      "status": "ok",
+      "task": "general_vision_baseline",
+      "timing": {
+        "inference_seconds": 4.4495468
+      },
+      "warnings": [
+        "Research assistant; not a diagnosis."
+      ]
+    },
+    "source_dimensions": [
+      8192,
+      64
+    ]
+  }
+]

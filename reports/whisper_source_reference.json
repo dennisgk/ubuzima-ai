@@ -1,0 +1,8 @@
+{
+  "reference_backend": "Original exact Hugging Face checkpoint / PyTorch float32",
+  "language": "rw",
+  "decoder_proxy_language": "sw",
+  "text": " Nubumva amabara mu mutwe.",
+  "seconds": 30.676934000000983,
+  "audio": "synthetic MMS-TTS Kinyarwanda output; not a genuine microphone accuracy corpus"
+}

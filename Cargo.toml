@@ -1,0 +1,16 @@
+[workspace]
+members = ["crates/ubuzima-core", "crates/ubuzima-app", "apps/windows", "apps/ios"]
+resolver = "2"
+exclude = ["third-party/llama-cpp-2"]
+[workspace.dependencies]
+egui = "=0.33.3"
+eframe = { version = "=0.33.3", default-features = false, features = ["wgpu", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+[profile.release]
+opt-level = 2
+debug = 0
+
+
+[patch.crates-io]
+llama-cpp-2 = { path = "third-party/llama-cpp-2" }

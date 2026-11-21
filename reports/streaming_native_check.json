@@ -1,0 +1,28 @@
+{
+  "final": {
+    "device": "GPU / CUDA + libmtmd",
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_generation": "{\"tool_calls\":[],\"text\":\"A symptom diary records details about your symptoms, including when they occur, how severe they are, and any factors that might have triggered them. It helps you track patterns and changes over time.\"}",
+    "result": {
+      "actions": [],
+      "output_tokens": 47,
+      "text": "A symptom diary records details about your symptoms, including when they occur, how severe they are, and any factors that might have triggered them. It helps you track patterns and changes over time."
+    },
+    "runtime": {
+      "model_load_count": 1,
+      "resident_model": true
+    },
+    "status": "ok",
+    "task": "chat",
+    "timing": {
+      "inference_seconds": 3.211867
+    },
+    "warnings": [
+      "Research assistant; not a diagnosis."
+    ]
+  },
+  "first_text_seconds": 4.0104394,
+  "total_seconds": 6.692493,
+  "updates": 38
+}

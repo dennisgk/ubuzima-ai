@@ -1,0 +1,7 @@
+{
+  "language": "fr",
+  "native_device": "CUDA",
+  "input": "existing correct-accent synthetic French reference",
+  "text": " J'ai mal \u00e0 la t\u00eate depuis hier. La douleur est de 5 sur 10.",
+  "seconds": 0.95
+}

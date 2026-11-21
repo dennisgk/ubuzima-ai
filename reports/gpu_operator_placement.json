@@ -1,0 +1,163 @@
+[
+  {
+    "session": "Binary_YOLOv11s-6_2026-11-20_22-07-53.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "Binary_YOLOv26x-7_2026-11-20_22-07-54.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "Binary_YOLOv8x-5_2026-11-20_22-07-51.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "dermaid-2_2026-11-20_22-07-46.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "diddoe_v1-3_2026-11-20_22-07-48.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "diddoe_v2-4_2026-11-20_22-07-50.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "en-12_2026-11-20_22-08-18.json",
+    "providers": {
+      "DmlExecutionProvider": 3838,
+      "CPUExecutionProvider": 1336
+    },
+    "cpu_ops": {
+      "Gather": 240,
+      "Unsqueeze": 292,
+      "Concat": 214,
+      "Mul": 80,
+      "Sub": 90,
+      "Reshape": 96,
+      "Slice": 120,
+      "Transpose": 48,
+      "Add": 24,
+      "RandomNormalLike": 4,
+      "Cast": 8,
+      "Equal": 48,
+      "Where": 48,
+      "Squeeze": 24
+    }
+  },
+  {
+    "session": "fr-13_2026-11-20_22-08-25.json",
+    "providers": {
+      "DmlExecutionProvider": 5712,
+      "CPUExecutionProvider": 1830
+    },
+    "cpu_ops": {
+      "Gather": 345,
+      "Unsqueeze": 423,
+      "Concat": 249,
+      "Mul": 120,
+      "Sub": 135,
+      "Reshape": 144,
+      "Slice": 108,
+      "Transpose": 72,
+      "Add": 36,
+      "RandomNormalLike": 6,
+      "Cast": 12,
+      "Equal": 72,
+      "Where": 72,
+      "Squeeze": 36
+    }
+  },
+  {
+    "session": "mms_tts-14_2026-11-20_22-08-31.json",
+    "providers": {
+      "DmlExecutionProvider": 1836,
+      "CPUExecutionProvider": 632
+    },
+    "cpu_ops": {
+      "Gather": 103,
+      "Unsqueeze": 124,
+      "Concat": 144,
+      "Mul": 39,
+      "Sub": 39,
+      "Reshape": 49,
+      "Slice": 48,
+      "Transpose": 24,
+      "Add": 6,
+      "Equal": 25,
+      "Where": 25,
+      "RandomNormalLike": 2,
+      "Cast": 4
+    }
+  },
+  {
+    "session": "Multiclass_YOLOv26m-10_2026-11-20_22-07-58.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "Multiclass_YOLOv8n-8_2026-11-20_22-07-56.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "Multiclass_YOLOv8x-9_2026-11-20_22-07-57.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "nllb-11_2026-11-20_22-08-01.json",
+    "providers": {
+      "DmlExecutionProvider": 9594,
+      "CPUExecutionProvider": 2466
+    },
+    "cpu_ops": {
+      "Gather": 783,
+      "Unsqueeze": 747,
+      "Concat": 828,
+      "Reshape": 27,
+      "Equal": 36,
+      "Where": 36,
+      "Slice": 9
+    }
+  },
+  {
+    "session": "oral-1_2026-11-20_22-07-45.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  },
+  {
+    "session": "rash-0_2026-11-20_22-07-41.json",
+    "providers": {
+      "DmlExecutionProvider": 1
+    },
+    "cpu_ops": {}
+  }
+]
