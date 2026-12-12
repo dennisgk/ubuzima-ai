@@ -1,0 +1,8 @@
+   Compiling bindgen v0.72.1
+   Compiling ubuzima-core v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\crates\ubuzima-core)
+   Compiling cpal v0.16.0
+   Compiling llama-cpp-sys-2 v0.1.161
+   Compiling llama-cpp-2 v0.1.161
+   Compiling ubuzima-app v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\crates\ubuzima-app)
+   Compiling ubuzima-windows v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\apps\windows)
+    Finished `release` profile [optimized] target(s) in 31.78s

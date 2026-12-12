@@ -1,0 +1,6 @@
+Vision regression: 224x224
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4070 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+Vision regression: 4032x3024
+Vision regression: 3024x4032
+Vision regression: 8192x64

@@ -1,0 +1,52 @@
+   Compiling ubuzima-app v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\crates\ubuzima-app)
+   Compiling ubuzima-windows v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\apps\windows)
+   Compiling ubuzima-ios v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\apps\ios)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.17s
+     Running unittests src\lib.rs (target\debug\deps\ubuzima_app-af57c3576791b41c.exe)
+
+running 3 tests
+test tests::nested_roots ... ok
+test tests::localization_catalog_keys_match ... ok
+test tests::navigation_persistence_and_portrait_rendering ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running unittests src\lib.rs (target\debug\deps\ubuzima_core-5489244acabc8902.exe)
+
+running 9 tests
+test inference::tests::bbox ... ok
+test inference::tests::ctc ... ok
+test inference::tests::scores ... ok
+test inference::tests::wer_alignment ... ok
+test tests::demo_is_explicit ... ok
+test inference::tests::model_sessions_do_not_overlap_and_failures_unload ... ok
+test tests::actions_are_allowlisted ... ok
+test tests::optional_form_and_zero ... ok
+test tests::persistence_round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\ubuzima_ios-fb228c3c0de74e92.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\ubuzima_windows-ca4788dd91f46926.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ubuzima_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ubuzima_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

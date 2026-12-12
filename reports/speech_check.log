@@ -1,0 +1,37 @@
+    Checking ahash v0.8.12
+    Checking naga v27.0.3
+   Compiling darling_core v0.20.11
+    Checking epaint v0.33.3
+   Compiling ureq v2.12.1
+    Checking ppv-lite86 v0.2.21
+    Checking windows-result v0.1.2
+   Compiling monostate-impl v0.1.18
+   Compiling cpal v0.16.0
+    Checking dasp_sample v0.11.0
+    Checking ubuzima-core v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\crates\ubuzima-core)
+    Checking unicode-normalization v0.1.25
+    Checking windows-core v0.54.0
+    Checking rand_chacha v0.9.0
+    Checking egui v0.33.3
+    Checking monostate v0.1.18
+    Checking rand v0.9.5
+    Checking windows v0.54.0
+   Compiling darling_macro v0.20.11
+   Compiling egui-material3 v0.0.10 (https://github.com/nikescar/egui-material3?rev=b71b0ea056a550fe0a069bb0cd1e44ea11598319#b71b0ea0)
+   Compiling darling v0.20.11
+   Compiling derive_builder_core v0.20.2
+   Compiling derive_builder_macro v0.20.2
+    Checking egui-winit v0.33.3
+    Checking egui_extras v0.33.3
+    Checking derive_builder v0.20.2
+    Checking tokenizers v0.22.2
+    Checking wgpu-hal v27.0.4
+    Checking wgpu-core-deps-windows-linux-android v27.0.0
+    Checking wgpu-core v27.0.3
+    Checking wgpu v27.0.1
+    Checking egui-wgpu v0.33.3
+    Checking eframe v0.33.3
+    Checking ubuzima-app v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\crates\ubuzima-app)
+    Checking ubuzima-ios v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\apps\ios)
+    Checking ubuzima-windows v0.1.0 (C:\Users\Owner\Desktop\Projects\ubuzima-ai-rust\apps\windows)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 24.39s
